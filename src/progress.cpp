@@ -1,5 +1,5 @@
 #include "progress.h"
-#include <windows.h>
+#include "file_io.h"
 #include <fstream>
 #include <iomanip>
 #include <sstream>
@@ -52,10 +52,11 @@ std::vector<Site> load(const std::filesystem::path& catalog, const std::filesyst
 }
 
 bool save(const std::filesystem::path& profile,const std::vector<Site>& sites) {
-    auto tmp=profile; tmp+=".tmp";
-    std::ofstream out(tmp);
-    out<<std::setprecision(16);
-    for(const auto& s:sites) out<<s.id<<' '<<s.manual<<' '<<s.observed<<' '<<s.x<<' '<<s.y<<'\n';
-    out.close();
-    return out && MoveFileExW(tmp.c_str(),profile.c_str(),MOVEFILE_REPLACE_EXISTING|MOVEFILE_WRITE_THROUGH);
+    return file_io::atomicReplace(profile,[&](const std::filesystem::path& tmp){
+        std::ofstream out(tmp);
+        out<<std::setprecision(16);
+        for(const auto& s:sites) out<<s.id<<' '<<s.manual<<' '<<s.observed<<' '<<s.x<<' '<<s.y<<'\n';
+        out.close();
+        return bool(out);
+    });
 }

@@ -247,8 +247,6 @@ CueTemplate makeCueTemplate(const cv::Mat& gray, const cv::Mat& bgr, const cv::R
 
 struct ResidualStats {
     double fracGood = 0.0;
-    double p90 = 255.0;
-    double rmse = 255.0;
 };
 
 // Robust (Huber IRLS) affine fit q ~= gain * ref + bias.  This tolerates
@@ -328,25 +326,17 @@ void singleChannelFit(const cv::Mat& ref, const cv::Mat& qry, double tol, Residu
     double gain = 1.0, bias = 0.0;
     fitLinearRobust(ref, qry, gain, bias);
 
-    std::vector<float> absRes;
-    absRes.reserve(static_cast<std::size_t>(ref.rows) * ref.cols);
-    double sumSq = 0.0;
-    int good = 0;
+    const std::size_t total = static_cast<std::size_t>(ref.rows) * ref.cols;
+    std::size_t good = 0;
     for (int y = 0; y < ref.rows; ++y) {
         const uchar* pa = ref.ptr<uchar>(y);
         const uchar* pb = qry.ptr<uchar>(y);
         for (int x = 0; x < ref.cols; ++x) {
             const double r = static_cast<double>(pb[x]) - (gain * pa[x] + bias);
-            const double ar = std::fabs(r);
-            absRes.push_back(static_cast<float>(ar));
-            sumSq += r * r;
-            if (ar <= tol) ++good;
+            if (std::fabs(r) <= tol) ++good;
         }
     }
-    std::sort(absRes.begin(), absRes.end());
-    out.fracGood = static_cast<double>(good) / absRes.size();
-    out.p90 = absRes[static_cast<std::size_t>(0.9 * (absRes.size() - 1))];
-    out.rmse = std::sqrt(sumSq / absRes.size());
+    out.fracGood = static_cast<double>(good) / total;
 }
 
 // Per-channel affine fit; returns fraction of pixels where every active colour
@@ -363,10 +353,8 @@ void colorFit(const std::array<cv::Mat, 3>& refChannels, const std::array<double
     }
 
     const int rows = refChannels[0].rows, cols = refChannels[0].cols;
-    std::vector<float> absRes;
-    absRes.reserve(static_cast<std::size_t>(rows) * cols);
-    double sumSq = 0.0;
-    int good = 0;
+    const std::size_t total = static_cast<std::size_t>(rows) * cols;
+    std::size_t good = 0;
     for (int y = 0; y < rows; ++y) {
         for (int x = 0; x < cols; ++x) {
             double worst = 0.0;
@@ -376,15 +364,19 @@ void colorFit(const std::array<cv::Mat, 3>& refChannels, const std::array<double
                                  (fits[c].gain * refChannels[c].at<uchar>(y, x) + fits[c].bias);
                 worst = std::max(worst, std::fabs(r));
             }
-            absRes.push_back(static_cast<float>(worst));
-            sumSq += worst * worst;
             if (worst <= tol) ++good;
         }
     }
-    std::sort(absRes.begin(), absRes.end());
-    out.fracGood = static_cast<double>(good) / absRes.size();
-    out.p90 = absRes[static_cast<std::size_t>(0.9 * (absRes.size() - 1))];
-    out.rmse = std::sqrt(sumSq / absRes.size());
+    out.fracGood = static_cast<double>(good) / total;
+}
+
+bool gradientContribution(double gax, double gay, double gbx, double gby, double& weight, double& cosine) {
+    const double ma = std::sqrt(gax * gax + gay * gay);
+    const double mb = std::sqrt(gbx * gbx + gby * gby);
+    if (ma < 8.0 || mb < 8.0) return false;
+    weight = std::min(ma, mb);
+    cosine = (gax * gbx + gay * gby) / (ma * mb);
+    return true;
 }
 
 double gradientAgreementU8(const cv::Mat& ref, const cv::Mat& qry) {
@@ -403,13 +395,10 @@ double gradientAgreementU8(const cv::Mat& ref, const cv::Mat& qry) {
         const float* pbx = bx.ptr<float>(y);
         const float* pby = by.ptr<float>(y);
         for (int x = 0; x < a.cols; ++x) {
-            const double gax = pax[x], gay = pay[x], gbx = pbx[x], gby = pby[x];
-            const double ma = std::sqrt(gax * gax + gay * gay);
-            const double mb = std::sqrt(gbx * gbx + gby * gby);
-            if (ma >= 8.0 && mb >= 8.0) {
-                const double w = std::min(ma, mb);
+            double w = 0.0, cosv = 0.0;
+            if (gradientContribution(pax[x], pay[x], pbx[x], pby[x], w, cosv)) {
                 sumW += w;
-                sumCos += w * (gax * gbx + gay * gby) / (ma * mb);
+                sumCos += w * cosv;
             }
         }
     }
@@ -892,13 +881,38 @@ struct PhotoResult {
     int validPixels = 0;
 };
 
+struct WorkFrame {
+    int width = 0;
+    int height = 0;
+    double sx = 0.0;
+    double sy = 0.0;
+};
+
+WorkFrame workFrameFor(int cols, int rows) {
+    const double ws = std::min(1.0, static_cast<double>(kMaxWorkDim) / std::max(cols, rows));
+    const int width = std::max(1, static_cast<int>(std::lround(cols * ws)));
+    const int height = std::max(1, static_cast<int>(std::lround(rows * ws)));
+    return {width, height, static_cast<double>(width) / cols, static_cast<double>(height) / rows};
+}
+
+struct QueryTerrain {
+    cv::Mat gray;
+    cv::Mat gx;
+    cv::Mat gy;
+};
+
+QueryTerrain makeQueryTerrain(const cv::Mat& gray) {
+    QueryTerrain t;
+    cv::GaussianBlur(gray, t.gray, cv::Size(5, 5), 1.2);
+    cv::Sobel(t.gray, t.gx, CV_32F, 1, 0, 3);
+    cv::Sobel(t.gray, t.gy, CV_32F, 0, 1, 3);
+    return t;
+}
+
 struct IslandRef {
     std::string island;
     cv::Size size;
-    int workW = 0;
-    int workH = 0;
-    double sx = 1.0;
-    double sy = 1.0;
+    WorkFrame work;
     cv::Rect cueWorkExcluded;
     cv::Mat grayWork;
     cv::Mat maskWork;
@@ -910,17 +924,17 @@ struct IslandRef {
 // Warps the reference terrain into the query and checks that structure agrees
 // densely, not just at the sparse RANSAC inliers.  This rejects static-UI
 // identity alignments and accidental descriptor coincidences.
-PhotoResult verifyTerrain(const IslandRef& ref, const cv::Mat& qGrayWork, const cv::Mat& qMask, const Model& m,
+PhotoResult verifyTerrain(const IslandRef& ref, const QueryTerrain& qTerrain, const cv::Mat& qMask, const Model& m,
                           const cv::Rect2d& overlapQ) {
     PhotoResult res;
-    const int W = qGrayWork.cols;
-    const int H = qGrayWork.rows;
+    const int W = qTerrain.gray.cols;
+    const int H = qTerrain.gray.rows;
 
     const cv::Mat M = (cv::Mat_<double>(2, 3) << m.s, 0.0, m.tx, 0.0, m.s, m.ty);
     cv::Mat warped, warpedMask;
-    cv::warpAffine(ref.grayWork, warped, M, qGrayWork.size(), cv::INTER_LINEAR, cv::BORDER_CONSTANT,
+    cv::warpAffine(ref.grayWork, warped, M, qTerrain.gray.size(), cv::INTER_LINEAR, cv::BORDER_CONSTANT,
                    cv::Scalar(0));
-    cv::warpAffine(ref.maskWork, warpedMask, M, qGrayWork.size(), cv::INTER_NEAREST, cv::BORDER_CONSTANT,
+    cv::warpAffine(ref.maskWork, warpedMask, M, qTerrain.gray.size(), cv::INTER_NEAREST, cv::BORDER_CONSTANT,
                    cv::Scalar(0));
 
     cv::Mat valid;
@@ -930,15 +944,14 @@ PhotoResult verifyTerrain(const IslandRef& ref, const cv::Mat& qGrayWork, const 
     res.validPixels = cv::countNonZero(valid);
     if (res.validPixels < kPhotoMinValidPixels) return res;
 
-    cv::Mat a, b;
+    cv::Mat a;
     cv::GaussianBlur(warped, a, cv::Size(5, 5), 1.2);
-    cv::GaussianBlur(qGrayWork, b, cv::Size(5, 5), 1.2);
-
-    cv::Mat ax, ay, bx, by;
+    cv::Mat ax, ay;
     cv::Sobel(a, ax, CV_32F, 1, 0, 3);
     cv::Sobel(a, ay, CV_32F, 0, 1, 3);
-    cv::Sobel(b, bx, CV_32F, 1, 0, 3);
-    cv::Sobel(b, by, CV_32F, 0, 1, 3);
+    const cv::Mat& b = qTerrain.gray;
+    const cv::Mat& bx = qTerrain.gx;
+    const cv::Mat& by = qTerrain.gy;
 
     double sa = 0.0, sb = 0.0, saa = 0.0, sbb = 0.0, sab = 0.0;
     double sumW = 0.0, sumCos = 0.0;
@@ -962,13 +975,8 @@ PhotoResult verifyTerrain(const IslandRef& ref, const cv::Mat& qGrayWork, const 
             sab += va * vb;
             ++n;
 
-            const double gax = pax[x], gay = pay[x];
-            const double gbx = pbx[x], gby = pby[x];
-            const double ma = std::sqrt(gax * gax + gay * gay);
-            const double mb = std::sqrt(gbx * gbx + gby * gby);
-            if (ma >= 8.0 && mb >= 8.0) {
-                const double cosv = (gax * gbx + gay * gby) / (ma * mb);
-                const double w = std::min(ma, mb);
+            double w = 0.0, cosv = 0.0;
+            if (gradientContribution(pax[x], pay[x], pbx[x], pby[x], w, cosv)) {
                 sumW += w;
                 sumCos += w * cosv;
                 ++gradN;
@@ -1118,7 +1126,7 @@ std::vector<Model> collectRawModes(const std::vector<MatchPoint>& matches, int W
 }
 
 std::vector<EvaluatedCandidate> evaluateCandidates(const IslandRef& ref, const std::vector<MatchPoint>& matches,
-                                                   int W, int H, const cv::Mat& qGrayWork,
+                                                   int W, int H, const QueryTerrain& qTerrain,
                                                    const cv::Mat& qMask) {
     std::vector<EvaluatedCandidate> result;
     const std::vector<Model> raw = collectRawModes(matches, W, H);
@@ -1173,7 +1181,7 @@ std::vector<EvaluatedCandidate> evaluateCandidates(const IslandRef& ref, const s
         }
         if (!coverageStats(refPts, orr).ok || !coverageStats(qryPts, oq).ok) continue;
 
-        PhotoResult photo = verifyTerrain(ref, qGrayWork, qMask, c.model, oq);
+        PhotoResult photo = verifyTerrain(ref, qTerrain, qMask, c.model, oq);
         if (!photo.ok) continue;
 
         EvaluatedCandidate ec;
@@ -1218,23 +1226,15 @@ void Registration::add(std::string island, const cv::Mat& bgra, cv::Rect cue) {
     cv::Mat grayOrig, bgrOrig;
     if (!toGrayAndBgr(bgra, grayOrig, bgrOrig)) return;
 
-    const int cols = bgra.cols;
-    const int rows = bgra.rows;
-    const double ws = std::min(1.0, static_cast<double>(kMaxWorkDim) / std::max(cols, rows));
-    const int ww = std::max(1, static_cast<int>(std::lround(cols * ws)));
-    const int hh = std::max(1, static_cast<int>(std::lround(rows * ws)));
-
     IslandRef ref;
     ref.island = island;
     ref.size = bgra.size();
-    ref.workW = ww;
-    ref.workH = hh;
-    ref.sx = static_cast<double>(ww) / cols;
-    ref.sy = static_cast<double>(hh) / rows;
+    ref.work = workFrameFor(bgra.cols, bgra.rows);
+    const WorkFrame& work = ref.work;
     ref.cue = makeCueTemplate(grayOrig, bgrOrig, cue);
-    ref.cueWorkExcluded = cueWorkRect(cue, ref.sx, ref.sy, ww, hh);
-    ref.grayWork = resizeGray(grayOrig, ww, hh);
-    ref.maskWork = makeTerrainMask(cv::Size(ww, hh), ref.cueWorkExcluded);
+    ref.cueWorkExcluded = cueWorkRect(cue, work.sx, work.sy, work.width, work.height);
+    ref.grayWork = resizeGray(grayOrig, work.width, work.height);
+    ref.maskWork = makeTerrainMask(cv::Size(work.width, work.height), ref.cueWorkExcluded);
 
     if (!extractFeatures(ref.grayWork, ref.maskWork, ref.keypoints, ref.descriptors)) return;
     if (static_cast<int>(ref.keypoints.size()) < kMinInliers) return;
@@ -1268,20 +1268,18 @@ std::optional<Match> Registration::locate(const cv::Mat& bgra) {
     }
     if (passed.empty()) return std::nullopt;
 
-    const int cols = bgra.cols;
-    const int rows = bgra.rows;
-    const double ws = std::min(1.0, static_cast<double>(kMaxWorkDim) / std::max(cols, rows));
-    const int ww = std::max(1, static_cast<int>(std::lround(cols * ws)));
-    const int hh = std::max(1, static_cast<int>(std::lround(rows * ws)));
-    const double qsx = static_cast<double>(ww) / cols;
-    const double qsy = static_cast<double>(hh) / rows;
+    const WorkFrame qWork = workFrameFor(bgra.cols, bgra.rows);
+    const int ww = qWork.width;
+    const int hh = qWork.height;
+    const double qsx = qWork.sx;
+    const double qsy = qWork.sy;
 
     const cv::Mat qGrayWork = resizeGray(grayOrig, ww, hh);
     // Static UI rectangles are not terrain.  Mask every cue that matched so
     // high-contrast UI text cannot consume the query's feature budget.
     cv::Mat qTerrainMask = makeTerrainMask(cv::Size(ww, hh), cv::Rect());
     for (const CuePassed& cp : passed) {
-        if (cp.ref->workW != ww || cp.ref->workH != hh) continue;
+        if (cp.ref->work.width != ww || cp.ref->work.height != hh) continue;
         const cv::Rect r = cp.ref->cueWorkExcluded & cv::Rect(0, 0, ww, hh);
         if (r.width > 0 && r.height > 0) qTerrainMask(r).setTo(0);
     }
@@ -1297,11 +1295,12 @@ std::optional<Match> Registration::locate(const cv::Mat& bgra) {
     };
     std::vector<IslandResult> results;
     results.reserve(passed.size());
+    std::optional<QueryTerrain> qTerrain;
 
     for (const CuePassed& cp : passed) {
         const IslandRef& ref = *cp.ref;
-        if (ref.workW != ww || ref.workH != hh || std::fabs(ref.sx - qsx) > 1e-9 ||
-            std::fabs(ref.sy - qsy) > 1e-9)
+        if (ref.work.width != ww || ref.work.height != hh || std::fabs(ref.work.sx - qsx) > 1e-9 ||
+            std::fabs(ref.work.sy - qsy) > 1e-9)
             continue;
 
         std::vector<MatchPoint> matches;
@@ -1311,8 +1310,9 @@ std::optional<Match> Registration::locate(const cv::Mat& bgra) {
             continue;
 
         const cv::Mat qMask = makeTerrainMask(cv::Size(ww, hh), ref.cueWorkExcluded);
+        if (!qTerrain) qTerrain = makeQueryTerrain(qGrayWork);
         std::vector<EvaluatedCandidate> valid =
-            evaluateCandidates(ref, matches, ww, hh, qGrayWork, qMask);
+            evaluateCandidates(ref, matches, ww, hh, *qTerrain, qMask);
         if (valid.empty()) continue;
 
         IslandResult ir;
