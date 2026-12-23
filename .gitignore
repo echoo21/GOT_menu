@@ -1,0 +1,32 @@
+# Local builds and downloaded dependencies
+/build*/
+/deps/
+/CMakeUserPresets.json
+/CMakeFiles/
+/CMakeCache.txt
+*.exe
+*.dll
+*.obj
+*.o
+*.a
+*.pdb
+
+# Game captures, calibration and per-player state
+/map-calibration.*
+*.bmp
+*.png
+*.ref
+progress.txt
+progress.txt.tmp
+test-progress.txt
+imgui.ini
+
+# Local credentials and editor settings
+.env
+.env.*
+*.pem
+*.key
+/.claude/
+/.vs/
+/.vscode/
+/.idea/

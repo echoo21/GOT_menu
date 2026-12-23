@@ -1,0 +1,598 @@
+id,island,category,name,x,y,source
+tsushima_exploration_izuhara,Tsushima,exploration,Izuhara,,,fandom_tsushima
+tsushima_exploration_toyotama,Tsushima,exploration,Toyotama,,,fandom_tsushima
+tsushima_exploration_kamiagata,Tsushima,exploration,Kamiagata,,,fandom_tsushima
+tsushima_exploration_ariake,Tsushima,exploration,Ariake,,,fandom_izuhara
+tsushima_exploration_azamo,Tsushima,exploration,Azamo,,,fandom_izuhara
+tsushima_exploration_hiyoshi,Tsushima,exploration,Hiyoshi,,,fandom_izuhara
+tsushima_exploration_kashine,Tsushima,exploration,Kashine,,,fandom_izuhara
+tsushima_exploration_komatsu,Tsushima,exploration,Komatsu,,,fandom_izuhara
+tsushima_exploration_komoda,Tsushima,exploration,Komoda,,,fandom_izuhara
+tsushima_exploration_tsutsu,Tsushima,exploration,Tsutsu,,,fandom_izuhara
+tsushima_exploration_golden_forest,Tsushima,exploration,Golden Forest,,,fandom_izuhara
+tsushima_exploration_hourens_pasture,Tsushima,exploration,Houren's Pasture,,,fandom_izuhara
+tsushima_exploration_kuta_grasslands,Tsushima,exploration,Kuta Grasslands,,,fandom_izuhara
+tsushima_exploration_lake_izuhara,Tsushima,exploration,Lake Izuhara,,,fandom_izuhara
+tsushima_exploration_sibling_rocks,Tsushima,exploration,Sibling Rocks,,,fandom_izuhara
+tsushima_exploration_tadayoris_rest,Tsushima,exploration,Tadayori's Rest,,,fandom_izuhara
+tsushima_exploration_winding_trail,Tsushima,exploration,Winding Trail,,,fandom_izuhara
+tsushima_exploration_archers_rise,Tsushima,exploration,Archer's Rise,,,fandom_izuhara
+tsushima_exploration_azamo_foothills,Tsushima,exploration,Azamo Foothills,,,fandom_izuhara
+tsushima_exploration_crown_of_violets,Tsushima,exploration,Crown of Violets,,,fandom_izuhara
+tsushima_exploration_jitos_point,Tsushima,exploration,Jito's Point,,,fandom_izuhara
+tsushima_exploration_kiis_pond,Tsushima,exploration,Kii's Pond,,,fandom_izuhara
+tsushima_exploration_old_azamo_cliffs,Tsushima,exploration,Old Azamo Cliffs,,,fandom_izuhara
+tsushima_exploration_rustling_bend,Tsushima,exploration,Rustling Bend,,,fandom_izuhara
+tsushima_exploration_sakimori_overlook,Tsushima,exploration,Sakimori Overlook,,,fandom_izuhara
+tsushima_exploration_wakous_island,Tsushima,exploration,Wakou's Island,,,fandom_izuhara
+tsushima_exploration_hidden_springs_forest,Tsushima,exploration,Hidden Springs Forest,,,fandom_izuhara
+tsushima_exploration_isonade_coast,Tsushima,exploration,Isonade Coast,,,fandom_izuhara
+tsushima_exploration_izuhara_clearing,Tsushima,exploration,Izuhara Clearing,,,fandom_izuhara
+tsushima_exploration_jade_hills,Tsushima,exploration,Jade Hills,,,fandom_izuhara
+tsushima_exploration_kaneda_inlet,Tsushima,exploration,Kaneda Inlet,,,fandom_izuhara
+tsushima_exploration_old_woodsmans_canopy,Tsushima,exploration,Old Woodsman's Canopy,,,fandom_izuhara
+tsushima_exploration_uchitsunes_island,Tsushima,exploration,Uchitsune's Island,,,fandom_izuhara
+tsushima_exploration_uchitsunes_tomb,Tsushima,exploration,Uchitsune's Tomb,,,fandom_izuhara
+tsushima_exploration_yoichis_slope,Tsushima,exploration,Yoichi's Slope,,,fandom_izuhara
+tsushima_exploration_kashine_forest,Tsushima,exploration,Kashine Forest,,,fandom_izuhara
+tsushima_exploration_kashine_hills,Tsushima,exploration,Kashine Hills,,,fandom_izuhara
+tsushima_exploration_shigenoris_peak,Tsushima,exploration,Shigenori's Peak,,,fandom_izuhara
+tsushima_exploration_wanderers_pass,Tsushima,exploration,Wanderer's Pass,,,fandom_izuhara
+tsushima_exploration_yagata_forest,Tsushima,exploration,Yagata Forest,,,fandom_izuhara
+tsushima_exploration_black_sands_inlet,Tsushima,exploration,Black Sands Inlet,,,fandom_izuhara
+tsushima_exploration_brown_river_gorge,Tsushima,exploration,Brown River Gorge,,,fandom_izuhara
+tsushima_exploration_cloud_pass,Tsushima,exploration,Cloud Pass,,,fandom_izuhara
+tsushima_exploration_river_falls_bridge,Tsushima,exploration,River Falls Bridge,,,fandom_izuhara
+tsushima_exploration_shigenoris_rest,Tsushima,exploration,Shigenori's Rest,,,fandom_izuhara
+tsushima_exploration_takuzudama_cemetery,Tsushima,exploration,Takuzudama Cemetery,,,fandom_izuhara
+tsushima_exploration_first_generals_field,Tsushima,exploration,First General's Field,,,fandom_izuhara
+tsushima_exploration_hironoris_end,Tsushima,exploration,Hironori's End,,,fandom_izuhara
+tsushima_exploration_komoda_inlet,Tsushima,exploration,Komoda Inlet,,,fandom_izuhara
+tsushima_exploration_kukais_falls,Tsushima,exploration,Kukai's Falls,,,fandom_izuhara
+tsushima_exploration_kiyomoris_landing,Tsushima,exploration,Kiyomori's Landing,,,fandom_izuhara
+tsushima_exploration_saichos_point,Tsushima,exploration,Saicho's Point,,,fandom_izuhara
+tsushima_exploration_takeshiki_grove,Tsushima,exploration,Takeshiki Grove,,,fandom_izuhara
+tsushima_exploration_traders_forest,Tsushima,exploration,Trader's Forest,,,fandom_izuhara
+tsushima_exploration_wolf_cub_falls,Tsushima,exploration,Wolf Cub Falls,,,fandom_izuhara
+tsushima_exploration_azure_pond,Tsushima,exploration,Azure Pond,,,fandom_izuhara
+tsushima_exploration_exiles_bluff,Tsushima,exploration,Exile's Bluff,,,fandom_izuhara
+tsushima_exploration_fort_ohira,Tsushima,exploration,Fort Ohira,,,fandom_izuhara
+tsushima_exploration_kijo_isle,Tsushima,exploration,Kijo Isle,,,fandom_izuhara
+tsushima_exploration_kishi_grasslands,Tsushima,exploration,Kishi Grasslands,,,fandom_izuhara
+tsushima_exploration_kishi_village,Tsushima,exploration,Kishi Village,,,fandom_izuhara
+tsushima_exploration_lake_kunehama,Tsushima,exploration,Lake Kunehama,,,fandom_izuhara
+tsushima_exploration_river_childs_wetlands,Tsushima,exploration,River Child's Wetlands,,,fandom_izuhara
+tsushima_exploration_tsutsu_plains,Tsushima,exploration,Tsutsu Plains,,,fandom_izuhara
+tsushima_exploration_adachi_estate,Tsushima,exploration,Adachi Estate,,,fandom_izuhara
+tsushima_exploration_fort_nakayama,Tsushima,exploration,Fort Nakayama,,,fandom_izuhara
+tsushima_exploration_fort_yatate,Tsushima,exploration,Fort Yatate,,,fandom_izuhara
+tsushima_exploration_golden_temple,Tsushima,exploration,Golden Temple,,,fandom_izuhara
+tsushima_exploration_hiyoshi_springs,Tsushima,exploration,Hiyoshi Springs,,,fandom_izuhara
+tsushima_exploration_komoda_town,Tsushima,exploration,Komoda Town,,,fandom_izuhara
+tsushima_exploration_sensei_ishikawas_dojo,Tsushima,exploration,Sensei Ishikawa's Dojo,,,fandom_izuhara
+tsushima_exploration_straw_hat_encampment,Tsushima,exploration,Straw Hat Encampment,,,fandom_izuhara
+tsushima_exploration_akashima,Tsushima,exploration,Akashima,,,fandom_toyotama
+tsushima_exploration_kubara,Tsushima,exploration,Kubara,,,fandom_toyotama
+tsushima_exploration_kushi,Tsushima,exploration,Kushi,,,fandom_toyotama
+tsushima_exploration_otsuna,Tsushima,exploration,Otsuna,,,fandom_toyotama
+tsushima_exploration_umugi,Tsushima,exploration,Umugi,,,fandom_toyotama
+tsushima_exploration_yarikawa,Tsushima,exploration,Yarikawa,,,fandom_toyotama
+tsushima_exploration_akashima_higata,Tsushima,exploration,Akashima Higata,,,fandom_toyotama
+tsushima_exploration_drowned_mans_shore,Tsushima,exploration,Drowned Man's Shore,,,fandom_toyotama
+tsushima_exploration_firefly_marsh,Tsushima,exploration,Firefly Marsh,,,fandom_toyotama
+tsushima_exploration_hakutaku_forest,Tsushima,exploration,Hakutaku Forest,,,fandom_toyotama
+tsushima_exploration_himikos_garden,Tsushima,exploration,Himiko's Garden,,,fandom_toyotama
+tsushima_exploration_old_togo_rice_fields,Tsushima,exploration,Old Togo Rice Fields,,,fandom_toyotama
+tsushima_exploration_spirit_grove_cemetery,Tsushima,exploration,Spirit Grove Cemetery,,,fandom_toyotama
+tsushima_exploration_fort_koyasan,Tsushima,exploration,Fort Koyasan,,,fandom_toyotama
+tsushima_exploration_kin_falls,Tsushima,exploration,Kin Falls,,,fandom_toyotama
+tsushima_exploration_kubara_forest,Tsushima,exploration,Kubara Forest,,,fandom_toyotama
+tsushima_exploration_kubara_ridge,Tsushima,exploration,Kubara Ridge,,,fandom_toyotama
+tsushima_exploration_mount_omi,Tsushima,exploration,Mount Omi,,,fandom_toyotama
+tsushima_exploration_serene_forest,Tsushima,exploration,Serene Forest,,,fandom_toyotama
+tsushima_exploration_shimura_cemetery,Tsushima,exploration,Shimura Cemetery,,,fandom_toyotama
+tsushima_exploration_stairway_falls,Tsushima,exploration,Stairway Falls,,,fandom_toyotama
+tsushima_exploration_woodcutters_shelter,Tsushima,exploration,Woodcutter's Shelter,,,fandom_toyotama
+tsushima_exploration_yamabushis_peak,Tsushima,exploration,Yamabushi's Peak,,,fandom_toyotama
+tsushima_exploration_benkeis_falls,Tsushima,exploration,Benkei's Falls,,,fandom_toyotama
+tsushima_exploration_kawamata_village,Tsushima,exploration,Kawamata Village,,,fandom_toyotama
+tsushima_exploration_kushi_grasslands,Tsushima,exploration,Kushi Grasslands,,,fandom_toyotama
+tsushima_exploration_little_monks_pond,Tsushima,exploration,Little Monk's Pond,,,fandom_toyotama
+tsushima_exploration_old_toyotama_hills,Tsushima,exploration,Old Toyotama Hills,,,fandom_toyotama
+tsushima_exploration_urashimas_village,Tsushima,exploration,Urashima's Village,,,fandom_toyotama
+tsushima_exploration_ichis_inn,Tsushima,exploration,Ichi's Inn,,,fandom_toyotama
+tsushima_exploration_lucky_genzos_inn,Tsushima,exploration,Lucky Genzo's Inn,,,fandom_toyotama
+tsushima_exploration_mamushi_farmstead,Tsushima,exploration,Mamushi Farmstead,,,fandom_toyotama
+tsushima_exploration_musashi_coast,Tsushima,exploration,Musashi Coast,,,fandom_toyotama
+tsushima_exploration_old_clans_hill,Tsushima,exploration,Old Clan's Hill,,,fandom_toyotama
+tsushima_exploration_sibling_bay,Tsushima,exploration,Sibling Bay,,,fandom_toyotama
+tsushima_exploration_yoshinaka_bay,Tsushima,exploration,Yoshinaka Bay,,,fandom_toyotama
+tsushima_exploration_field_of_the_equinox_flower,Tsushima,exploration,Field of the Equinox Flower,,,fandom_toyotama
+tsushima_exploration_hidden_cranes_marsh,Tsushima,exploration,Hidden Cranes Marsh,,,fandom_toyotama
+tsushima_exploration_ijima_swamp,Tsushima,exploration,Ijima Swamp,,,fandom_toyotama
+tsushima_exploration_lady_sanjos_bridge,Tsushima,exploration,Lady Sanjo's Bridge,,,fandom_toyotama
+tsushima_exploration_lady_sanjos_landing,Tsushima,exploration,Lady Sanjo's Landing,,,fandom_toyotama
+tsushima_exploration_smugglers_estuary,Tsushima,exploration,Smuggler's Estuary,,,fandom_toyotama
+tsushima_exploration_wakous_inlet,Tsushima,exploration,Wakou's Inlet,,,fandom_toyotama
+tsushima_exploration_fort_mitodake,Tsushima,exploration,Fort Mitodake,,,fandom_toyotama
+tsushima_exploration_kazumasas_isle,Tsushima,exploration,Kazumasa's Isle,,,fandom_toyotama
+tsushima_exploration_numanaka_inn,Tsushima,exploration,Numanaka Inn,,,fandom_toyotama
+tsushima_exploration_old_kanazawa_marsh,Tsushima,exploration,Old Kanazawa Marsh,,,fandom_toyotama
+tsushima_exploration_rebels_last_stand,Tsushima,exploration,Rebel's Last Stand,,,fandom_toyotama
+tsushima_exploration_ruins_of_old_yarikawa,Tsushima,exploration,Ruins of Old Yarikawa,,,fandom_toyotama
+tsushima_exploration_akashima_village,Tsushima,exploration,Akashima Village,,,fandom_toyotama
+tsushima_exploration_dawn_refuge,Tsushima,exploration,Dawn Refuge,,,fandom_toyotama
+tsushima_exploration_fort_ito,Tsushima,exploration,Fort Ito,,,fandom_toyotama
+tsushima_exploration_kushi_temple,Tsushima,exploration,Kushi Temple,,,fandom_toyotama
+tsushima_exploration_lord_shimuras_camp,Tsushima,exploration,Lord Shimura's Camp,,,fandom_toyotama
+tsushima_exploration_omi_monastery,Tsushima,exploration,Omi Monastery,,,fandom_toyotama
+tsushima_exploration_omi_village,Tsushima,exploration,Omi Village,,,fandom_toyotama
+tsushima_exploration_traditions_end,Tsushima,exploration,Tradition's End,,,fandom_toyotama
+tsushima_exploration_umugi_cove,Tsushima,exploration,Umugi Cove,,,fandom_toyotama
+tsushima_exploration_jogaku,Tsushima,exploration,Jogaku,,,fandom_kamiagata
+tsushima_exploration_kin,Tsushima,exploration,Kin,,,fandom_kamiagata
+tsushima_exploration_sago,Tsushima,exploration,Sago,,,fandom_kamiagata
+tsushima_exploration_cape_izumi,Tsushima,exploration,Cape Izumi,,,fandom_kamiagata
+tsushima_exploration_fort_jogaku,Tsushima,exploration,Fort Jogaku,,,fandom_kamiagata
+tsushima_exploration_jogaku_temple_lake,Tsushima,exploration,Jogaku Temple Lake,,,fandom_kamiagata
+tsushima_exploration_mount_jogaku,Tsushima,exploration,Mount Jogaku,,,fandom_kamiagata
+tsushima_exploration_port_izumi,Tsushima,exploration,Port Izumi,,,fandom_kamiagata
+tsushima_exploration_stonecutters_village,Tsushima,exploration,Stonecutter's Village,,,fandom_kamiagata
+tsushima_exploration_trappers_house,Tsushima,exploration,Trapper's House,,,fandom_kamiagata
+tsushima_exploration_tsurara_otoshi_cliffs,Tsushima,exploration,Tsurara Otoshi Cliffs,,,fandom_kamiagata
+tsushima_exploration_whalers_coast,Tsushima,exploration,Whaler's Coast,,,fandom_kamiagata
+tsushima_exploration_zentas_crest_farm,Tsushima,exploration,Zenta's Crest Farm,,,fandom_kamiagata
+tsushima_exploration_endless_forest,Tsushima,exploration,Endless Forest,,,fandom_kamiagata
+tsushima_exploration_iwai_village,Tsushima,exploration,Iwai Village,,,fandom_kamiagata
+tsushima_exploration_kin_village,Tsushima,exploration,Kin Village,,,fandom_kamiagata
+tsushima_exploration_kubara_crossing,Tsushima,exploration,Kubara Crossing,,,fandom_kamiagata
+tsushima_exploration_shinboku_inn,Tsushima,exploration,Shinboku Inn,,,fandom_kamiagata
+tsushima_exploration_bitter_hills,Tsushima,exploration,Bitter Hills,,,fandom_kamiagata
+tsushima_exploration_fort_kaminodake,Tsushima,exploration,Fort Kaminodake,,,fandom_kamiagata
+tsushima_exploration_fort_kikuchi,Tsushima,exploration,Fort Kikuchi,,,fandom_kamiagata
+tsushima_exploration_guardians_ridge,Tsushima,exploration,Guardian's Ridge,,,fandom_kamiagata
+tsushima_exploration_jitos_foothills,Tsushima,exploration,Jito's Foothills,,,fandom_kamiagata
+tsushima_exploration_kamiagata_falls,Tsushima,exploration,Kamiagata Falls,,,fandom_kamiagata
+tsushima_exploration_sago_forest,Tsushima,exploration,Sago Forest,,,fandom_kamiagata
+tsushima_exploration_cedar_temple,Tsushima,exploration,Cedar Temple,,,fandom_kamiagata
+tsushima_exploration_jogaku_temple,Tsushima,exploration,Jogaku Temple,,,fandom_kamiagata
+tsushima_exploration_kin_sanctuary,Tsushima,exploration,Kin Sanctuary,,,fandom_kamiagata
+tsushima_exploration_sago_mill,Tsushima,exploration,Sago Mill,,,fandom_kamiagata
+tsushima_exploration_takeshis_camp,Tsushima,exploration,Takeshi's Camp,,,fandom_kamiagata
+iki_exploration_gonoura,Iki,exploration,Gonoura,,,fandom_iki
+iki_exploration_yahata,Iki,exploration,Yahata,,,fandom_iki
+iki_exploration_buddhas_footprints,Iki,exploration,Buddha's Footprints,,,fandom_iki
+iki_exploration_cloud_forest,Iki,exploration,Cloud Forest,,,fandom_iki
+iki_exploration_cloud_forest_temple,Iki,exploration,Cloud Forest Temple,,,fandom_iki
+iki_exploration_gonoura_cape,Iki,exploration,Gonoura Cape,,,fandom_iki
+iki_exploration_lake_nagata,Iki,exploration,Lake Nagata,,,fandom_iki
+iki_exploration_nakajima_island,Iki,exploration,Nakajima Island,,,fandom_iki
+iki_exploration_nakajima_overlook,Iki,exploration,Nakajima Overlook,,,fandom_iki
+iki_exploration_saru_island,Iki,exploration,Saru Island,,,fandom_iki
+iki_exploration_sarubashi,Iki,exploration,Sarubashi,,,fandom_iki
+iki_exploration_saruiwa,Iki,exploration,Saruiwa,,,fandom_iki
+iki_exploration_senjo_gorge,Iki,exploration,Senjo Gorge,,,fandom_iki
+iki_exploration_smugglers_road,Iki,exploration,Smuggler's Road,,,fandom_iki
+iki_exploration_smugglers_wood,Iki,exploration,Smuggler's Wood,,,fandom_iki
+iki_exploration_weeping_mothers_meadow,Iki,exploration,Weeping Mother's Meadow,,,fandom_iki
+iki_exploration_zasho_bay,Iki,exploration,Zasho Bay,,,fandom_iki
+iki_exploration_zasho_river,Iki,exploration,Zasho River,,,fandom_iki
+iki_exploration_barrier_cove,Iki,exploration,Barrier Cove,,,fandom_iki
+iki_exploration_kemono_trail,Iki,exploration,Kemono Trail,,,fandom_iki
+iki_exploration_kidafure_battleground,Iki,exploration,Kidafure Battleground,,,fandom_iki
+iki_exploration_kitsunes_pond,Iki,exploration,Kitsune's Pond,,,fandom_iki
+iki_exploration_lone_spirit_fall,Iki,exploration,Lone Spirit Fall,,,fandom_iki
+iki_exploration_mount_takenotsuji,Iki,exploration,Mount Takenotsuji,,,fandom_iki
+iki_exploration_mysterious_cave,Iki,exploration,Mysterious Cave,,,fandom_iki
+iki_exploration_old_gamblers_wood,Iki,exploration,Old Gambler's Wood,,,fandom_iki
+iki_exploration_raiders_promontory,Iki,exploration,Raider's Promontory,,,fandom_iki
+iki_exploration_shattered_cliffs,Iki,exploration,Shattered Cliffs,,,fandom_iki
+iki_exploration_sly_hunters_forest,Iki,exploration,Sly Hunter's Forest,,,fandom_iki
+iki_exploration_survivors_coast,Iki,exploration,Survivor's Coast,,,fandom_iki
+iki_exploration_tatsus_ladder,Iki,exploration,Tatsu's Ladder,,,fandom_iki
+iki_exploration_thunderhead_cliffs,Iki,exploration,Thunderhead Cliffs,,,fandom_iki
+iki_exploration_wanderers_bluff,Iki,exploration,Wanderer's Bluff,,,fandom_iki
+iki_exploration_yahata_forest,Iki,exploration,Yahata Forest,,,fandom_iki
+iki_exploration_funes_refuge,Iki,exploration,Fune's Refuge,,,fandom_iki
+iki_exploration_minatos_camp,Iki,exploration,Minato's Camp,,,fandom_iki
+iki_exploration_raider_memorial,Iki,exploration,Raider Memorial,,,fandom_iki
+iki_exploration_sheltered_campsite,Iki,exploration,Sheltered Campsite,,,fandom_iki
+iki_exploration_thieves_rest_village,Iki,exploration,Thieves Rest Village,,,fandom_iki
+iki_exploration_vipers_den,Iki,exploration,Viper's Den,,,fandom_iki
+tsushima_liberation_beachside_camp,Tsushima,liberation,Beachside Camp,,,fandom_mt
+tsushima_liberation_fallen_outpost,Tsushima,liberation,Fallen Outpost,,,fandom_mt
+tsushima_liberation_furuta_village,Tsushima,liberation,Furuta Village,,,fandom_mt
+tsushima_liberation_kuta_river_bridge,Tsushima,liberation,Kuta River Bridge,,,fandom_mt
+tsushima_liberation_old_trading_post,Tsushima,liberation,Old Trading Post,,,fandom_mt
+tsushima_liberation_rushing_water_crossing,Tsushima,liberation,Rushing Water Crossing,,,fandom_mt
+tsushima_liberation_salt_wind_estate,Tsushima,liberation,Salt Wind Estate,,,fandom_mt
+tsushima_liberation_stone_arch_crossing,Tsushima,liberation,Stone Arch Crossing,,,fandom_mt
+tsushima_liberation_tangled_crossroads,Tsushima,liberation,Tangled Crossroads,,,fandom_mt
+tsushima_liberation_travelers_rest_inn,Tsushima,liberation,Traveler's Rest Inn,,,fandom_mt
+tsushima_liberation_yoichis_crossroads,Tsushima,liberation,Yoichi's Crossroads,,,fandom_mt
+tsushima_liberation_logging_base,Tsushima,liberation,Logging Base,,,fandom_mt
+tsushima_liberation_logging_camp,Tsushima,liberation,Logging Camp,,,fandom_mt
+tsushima_liberation_ogawa_dojo,Tsushima,liberation,Ogawa Dojo,,,fandom_mt
+tsushima_liberation_mongol_shipyard,Tsushima,liberation,Mongol Shipyard,,,fandom_mt
+tsushima_liberation_azamo_bay,Tsushima,liberation,Azamo Bay,,,fandom_mt
+tsushima_liberation_komatsu_forge,Tsushima,liberation,Komatsu Forge,,,fandom_mt
+tsushima_liberation_castle_kaneda,Tsushima,liberation,Castle Kaneda,,,fandom_mt
+tsushima_liberation_aoi_village,Tsushima,liberation,Aoi Village,,,fandom_mt
+tsushima_liberation_kechi_fishing_village,Tsushima,liberation,Kechi Fishing Village,,,fandom_mt
+tsushima_liberation_kuta_farmstead,Tsushima,liberation,Kuta Farmstead,,,fandom_mt
+tsushima_liberation_ohama_fishing_village,Tsushima,liberation,Ohama Fishing Village,,,fandom_mt
+tsushima_liberation_takeshiki_farmstead,Tsushima,liberation,Takeshiki Farmstead,,,fandom_mt
+tsushima_liberation_yagata_farmstead,Tsushima,liberation,Yagata Farmstead,,,fandom_mt
+tsushima_liberation_dark_water_encampment,Tsushima,liberation,Dark Water Encampment,,,fandom_mt
+tsushima_liberation_forests_edge,Tsushima,liberation,Forest's Edge,,,fandom_mt
+tsushima_liberation_hissing_creek_crossing,Tsushima,liberation,Hissing Creek Crossing,,,fandom_mt
+tsushima_liberation_lonely_forest_clearing,Tsushima,liberation,Lonely Forest Clearing,,,fandom_mt
+tsushima_liberation_moss_light_inn,Tsushima,liberation,Moss Light Inn,,,fandom_mt
+tsushima_liberation_mountainside_ruins,Tsushima,liberation,Mountainside Ruins,,,fandom_mt
+tsushima_liberation_okada_farmstead,Tsushima,liberation,Okada Farmstead,,,fandom_mt
+tsushima_liberation_rebels_retreat,Tsushima,liberation,Rebel's Retreat,,,fandom_mt
+tsushima_liberation_riverside_farm,Tsushima,liberation,Riverside Farm,,,fandom_mt
+tsushima_liberation_secluded_lighthouse,Tsushima,liberation,Secluded Lighthouse,,,fandom_mt
+tsushima_liberation_stone_mire_lookout,Tsushima,liberation,Stone Mire Lookout,,,fandom_mt
+tsushima_liberation_fort_imai,Tsushima,liberation,Fort Imai,,,fandom_mt
+tsushima_liberation_kishibe_village,Tsushima,liberation,Kishibe Village,,,fandom_mt
+tsushima_liberation_numata_settlement,Tsushima,liberation,Numata Settlement,,,fandom_mt
+tsushima_liberation_iijima_farmstead,Tsushima,liberation,Iijima Farmstead,,,fandom_mt
+tsushima_liberation_koshimizu_farmstead,Tsushima,liberation,Koshimizu Farmstead,,,fandom_mt
+tsushima_liberation_yarikawa_stronghold,Tsushima,liberation,Yarikawa Stronghold,,,fandom_mt
+tsushima_liberation_castle_shimura,Tsushima,liberation,Castle Shimura,,,fandom_mt
+tsushima_liberation_bitter_hills_garrison,Tsushima,liberation,Bitter Hills Garrison,,,fandom_mt
+tsushima_liberation_derelict_mine,Tsushima,liberation,Derelict Mine,,,fandom_mt
+tsushima_liberation_frozen_forest_crossroads,Tsushima,liberation,Frozen Forest Crossroads,,,fandom_mt
+tsushima_liberation_frozen_overlook,Tsushima,liberation,Frozen Overlook,,,fandom_mt
+tsushima_liberation_high_point_guard_post,Tsushima,liberation,High Point Guard Post,,,fandom_mt
+tsushima_liberation_icy_forest_crossroads,Tsushima,liberation,Icy Forest Crossroads,,,fandom_mt
+tsushima_liberation_mountain_pass,Tsushima,liberation,Mountain Pass,,,fandom_mt
+tsushima_liberation_silk_farm,Tsushima,liberation,Silk Farm,,,fandom_mt
+tsushima_liberation_twilights_edge_overlook,Tsushima,liberation,Twilight's Edge Overlook,,,fandom_mt
+tsushima_liberation_white_falls_village,Tsushima,liberation,White Falls Village,,,fandom_mt
+tsushima_liberation_general_bartus_camp,Tsushima,liberation,General Bartu's Camp,,,fandom_mt
+tsushima_liberation_general_dogshins_camp,Tsushima,liberation,General Dogshin's Camp,,,fandom_mt
+tsushima_liberation_kawachi_whaling_village,Tsushima,liberation,Kawachi Whaling Village,,,fandom_mt
+tsushima_liberation_morimae_brewery,Tsushima,liberation,Morimae Brewery,,,fandom_mt
+tsushima_liberation_izumi_village,Tsushima,liberation,Izumi Village,,,fandom_mt
+iki_liberation_katayama_market,Iki,liberation,Katayama Market,,,fandom_mt
+iki_liberation_saruiwa_overlook,Iki,liberation,Saruiwa Overlook,,,fandom_mt
+iki_liberation_sentinels_peak,Iki,liberation,Sentinel's Peak,,,fandom_mt
+iki_liberation_zasho_river_crossing,Iki,liberation,Zasho River Crossing,,,fandom_mt
+iki_liberation_fort_sakai,Iki,liberation,Fort Sakai,,,fandom_mt
+iki_liberation_kazumasas_end,Iki,liberation,Kazumasa's End,,,fandom_mt
+tsushima_collectibles_tsutsu_lighthouse,Tsushima,collectibles,Tsutsu Lighthouse,,,pp_lh
+tsushima_collectibles_akashima_lighthouse,Tsushima,collectibles,Akashima Lighthouse,,,pp_lh
+tsushima_collectibles_ariake_lighthouse,Tsushima,collectibles,Ariake Lighthouse,,,pp_lh
+tsushima_collectibles_komoda_lighthouse,Tsushima,collectibles,Komoda Lighthouse,,,pp_lh
+tsushima_collectibles_kubara_lighthouse,Tsushima,collectibles,Kubara Lighthouse,,,pp_lh
+tsushima_collectibles_sago_lighthouse,Tsushima,collectibles,Sago Lighthouse,,,pp_lh
+tsushima_collectibles_kin_lighthouse,Tsushima,collectibles,Kin Lighthouse,,,pp_lh
+tsushima_collectibles_jogaku_lighthouse,Tsushima,collectibles,Jogaku Lighthouse,,,pp_lh
+tsushima_collectibles_arrow_peak_shrine,Tsushima,collectibles,Arrow Peak Shrine,,,pp_shrine
+tsushima_collectibles_winding_mountain_shrine,Tsushima,collectibles,Winding Mountain Shrine,,,pp_shrine
+tsushima_collectibles_plum_blossom_shrine,Tsushima,collectibles,Plum Blossom Shrine,,,pp_shrine
+tsushima_collectibles_golden_summit_shrine,Tsushima,collectibles,Golden Summit Shrine,,,pp_shrine
+tsushima_collectibles_stone_dragon_shrine,Tsushima,collectibles,Stone Dragon Shrine,,,pp_shrine
+tsushima_collectibles_spring_falls_shrine,Tsushima,collectibles,Spring Falls Shrine,,,pp_shrine
+tsushima_collectibles_mending_rock_shrine,Tsushima,collectibles,Mending Rock Shrine,,,pp_shrine
+tsushima_collectibles_marsh_rock_shrine,Tsushima,collectibles,Marsh Rock Shrine,,,pp_shrine
+tsushima_collectibles_scarlet_rock_shrine,Tsushima,collectibles,Scarlet Rock Shrine,,,pp_shrine
+tsushima_collectibles_hazy_cliff_shrine,Tsushima,collectibles,Hazy Cliff Shrine,,,pp_shrine
+tsushima_collectibles_lush_peak_shrine,Tsushima,collectibles,Lush Peak Shrine,,,pp_shrine
+tsushima_collectibles_cloud_ridge_shrine,Tsushima,collectibles,Cloud Ridge Shrine,,,pp_shrine
+tsushima_collectibles_turtle_rock_shrine,Tsushima,collectibles,Turtle Rock Shrine,,,pp_shrine
+tsushima_collectibles_frost_cliff_shrine,Tsushima,collectibles,Frost Cliff Shrine,,,pp_shrine
+tsushima_collectibles_crane_mountain_shrine,Tsushima,collectibles,Crane Mountain Shrine,,,pp_shrine
+tsushima_collectibles_snowlit_peak_shrine,Tsushima,collectibles,Snowlit Peak Shrine,,,pp_shrine
+tsushima_collectibles_tsutsu_haiku,Tsushima,collectibles,Tsutsu Haiku,,,pp_haiku
+tsushima_collectibles_azamo_haiku,Tsushima,collectibles,Azamo Haiku,,,pp_haiku
+tsushima_collectibles_komatsu_haiku,Tsushima,collectibles,Komatsu Haiku,,,pp_haiku
+tsushima_collectibles_kashine_haiku,Tsushima,collectibles,Kashine Haiku,,,pp_haiku
+tsushima_collectibles_ariake_haiku,Tsushima,collectibles,Ariake Haiku,,,pp_haiku
+tsushima_collectibles_komoda_haiku,Tsushima,collectibles,Komoda Haiku,,,pp_haiku
+tsushima_collectibles_hiyoshi_haiku,Tsushima,collectibles,Hiyoshi Haiku,,,pp_haiku
+tsushima_collectibles_hiyoshi_springs_haiku,Tsushima,collectibles,Hiyoshi Springs Haiku,,,fandom_izuhara
+tsushima_collectibles_akashima_haiku,Tsushima,collectibles,Akashima Haiku,,,pp_haiku
+tsushima_collectibles_umugi_haiku,Tsushima,collectibles,Umugi Haiku,,,pp_haiku
+tsushima_collectibles_otsuna_haiku,Tsushima,collectibles,Otsuna Haiku,,,pp_haiku
+tsushima_collectibles_kushi_haiku,Tsushima,collectibles,Kushi Haiku,,,pp_haiku
+tsushima_collectibles_kubara_haiku,Tsushima,collectibles,Kubara Haiku,,,pp_haiku
+tsushima_collectibles_kin_haiku,Tsushima,collectibles,Kin Haiku,,,pp_haiku
+tsushima_collectibles_sago_haiku,Tsushima,collectibles,Sago Haiku,,,pp_haiku
+tsushima_collectibles_jogaku_haiku,Tsushima,collectibles,Jogaku Haiku,,,pp_haiku
+tsushima_collectibles_seaside_hot_spring,Tsushima,collectibles,Seaside Hot Spring,,,pp_hotspring
+tsushima_collectibles_quiet_basin_hot_spring,Tsushima,collectibles,Quiet Basin Hot Spring,,,pp_hotspring
+tsushima_collectibles_rising_trees_hot_spring,Tsushima,collectibles,Rising Trees Hot Spring,,,fandom_izuhara
+tsushima_collectibles_mountain_view_hot_spring,Tsushima,collectibles,Mountain View Hot Spring,,,pp_hotspring
+tsushima_collectibles_golden_leaf_hot_spring,Tsushima,collectibles,Golden Leaf Hot Spring,,,pp_hotspring
+tsushima_collectibles_carved_mountain_hot_spring,Tsushima,collectibles,Carved Mountain Hot Spring,,,pp_hotspring
+tsushima_collectibles_hiyoshi_springs_hot_spring,Tsushima,collectibles,Hiyoshi Springs Hot Spring,,,pp_hotspring
+tsushima_collectibles_castle_lookout_hot_spring,Tsushima,collectibles,Castle Lookout Hot Spring,,,pp_hotspring
+tsushima_collectibles_firefly_hill_hot_spring,Tsushima,collectibles,Firefly Hill Hot Spring,,,pp_hotspring
+tsushima_collectibles_marsh_tide_hot_spring,Tsushima,collectibles,Marsh Tide Hot Spring,,,pp_hotspring
+tsushima_collectibles_mossy_rest_hot_spring,Tsushima,collectibles,Mossy Rest Hot Spring,,,pp_hotspring
+tsushima_collectibles_yoshinaka_hot_spring,Tsushima,collectibles,Yoshinaka Hot Spring,,,pp_hotspring
+tsushima_collectibles_morning_glory_hot_spring,Tsushima,collectibles,Morning Glory Hot Spring,,,pp_hotspring
+tsushima_collectibles_bamboo_forest_hot_spring,Tsushima,collectibles,Bamboo Forest Hot Spring,,,pp_hotspring
+tsushima_collectibles_maple_shade_hot_spring,Tsushima,collectibles,Maple Shade Hot Spring,,,pp_hotspring
+tsushima_collectibles_jitos_foothills_hot_spring,Tsushima,collectibles,Jito's Foothills Hot Spring,,,pp_hotspring
+tsushima_collectibles_white_mist_hot_spring,Tsushima,collectibles,White Mist Hot Spring,,,pp_hotspring
+tsushima_collectibles_morimae_hot_spring,Tsushima,collectibles,Morimae Hot Spring,,,pp_hotspring
+tsushima_collectibles_azamo_bamboo_strike,Tsushima,collectibles,Azamo Bamboo Strike,,,pp_bamboo
+tsushima_collectibles_tsutsu_bamboo_strike,Tsushima,collectibles,Tsutsu Bamboo Strike,,,pp_bamboo
+tsushima_collectibles_komatsu_bamboo_strike,Tsushima,collectibles,Komatsu Bamboo Strike,,,pp_bamboo
+tsushima_collectibles_ariake_bamboo_strike,Tsushima,collectibles,Ariake Bamboo Strike,,,pp_bamboo
+tsushima_collectibles_hiyoshi_bamboo_strike,Tsushima,collectibles,Hiyoshi Bamboo Strike,,,fandom_izuhara
+tsushima_collectibles_kashine_bamboo_strike,Tsushima,collectibles,Kashine Bamboo Strike,,,pp_bamboo
+tsushima_collectibles_komoda_bamboo_strike,Tsushima,collectibles,Komoda Bamboo Strike,,,pp_bamboo
+tsushima_collectibles_akashima_bamboo_strike,Tsushima,collectibles,Akashima Bamboo Strike,,,pp_bamboo
+tsushima_collectibles_umugi_bamboo_strike,Tsushima,collectibles,Umugi Bamboo Strike,,,pp_bamboo
+tsushima_collectibles_yarikawa_bamboo_strike,Tsushima,collectibles,Yarikawa Bamboo Strike,,,pp_bamboo
+tsushima_collectibles_kushi_bamboo_strike,Tsushima,collectibles,Kushi Bamboo Strike,,,pp_bamboo
+tsushima_collectibles_kubara_bamboo_strike,Tsushima,collectibles,Kubara Bamboo Strike,,,pp_bamboo
+tsushima_collectibles_otsuna_bamboo_strike,Tsushima,collectibles,Otsuna Bamboo Strike,,,pp_bamboo
+tsushima_collectibles_endless_forest_bamboo_strike,Tsushima,collectibles,Endless Forest Bamboo Strike,,,pp_bamboo
+tsushima_collectibles_kin_bamboo_strike,Tsushima,collectibles,Kin Bamboo Strike,,,pp_bamboo
+tsushima_collectibles_sago_bamboo_strike,Tsushima,collectibles,Sago Bamboo Strike,,,pp_bamboo
+iki_collectibles_thieves_rest_lighthouse,Iki,collectibles,Thieves Rest Lighthouse,,,fandom_lighthouses
+iki_collectibles_yahata_lighthouse,Iki,collectibles,Yahata Lighthouse,,,fandom_lighthouses
+iki_collectibles_nakajima_shrine,Iki,collectibles,Nakajima Shrine,,,pp_shrine
+iki_collectibles_waterfall_haiku,Iki,collectibles,Waterfall Haiku,,,pp_haiku
+iki_collectibles_mountainside_haiku,Iki,collectibles,Mountainside Haiku,,,pp_haiku
+iki_collectibles_wisteria_haiku,Iki,collectibles,Wisteria Haiku,,,pp_haiku
+iki_collectibles_gonoura_cape_hot_spring,Iki,collectibles,Gonoura Cape Hot Spring,,,pp_hotspring
+iki_collectibles_senjo_gorge_hot_spring,Iki,collectibles,Senjo Gorge Hot Spring,,,pp_hotspring
+iki_collectibles_buddhas_footprints_bamboo_strike,Iki,collectibles,Buddha's Footprints Bamboo Strike,,,fandom_iki
+iki_collectibles_saru_island_bamboo_strike,Iki,collectibles,Saru Island Bamboo Strike,,,fandom_iki
+iki_collectibles_shipwreck_bamboo_strike,Iki,collectibles,Shipwreck Bamboo Strike,,,fandom_iki
+iki_collectibles_tatsus_ladder_bamboo_strike,Iki,collectibles,Tatsu's Ladder Bamboo Strike,,,fandom_iki
+iki_collectibles_shrine_of_ash,Iki,collectibles,Shrine of Ash,,,pp_iki_forgotten
+iki_collectibles_shrine_in_shadow,Iki,collectibles,Shrine in Shadow,,,pp_iki_forgotten
+iki_collectibles_blood_stained_shrine,Iki,collectibles,Blood-Stained Shrine,,,pp_iki_forgotten
+iki_collectibles_forbidden_shrine,Iki,collectibles,Forbidden Shrine,,,fandom_wind
+iki_collectibles_memory_of_sorrow,Iki,collectibles,Memory of Sorrow,,,pp_iki_memories
+iki_collectibles_memory_of_foreboding,Iki,collectibles,Memory of Foreboding,,,pp_iki_memories
+iki_collectibles_memory_of_anguish,Iki,collectibles,Memory of Anguish,,,pp_iki_memories
+iki_collectibles_memory_of_kinship,Iki,collectibles,Memory of Kinship,,,pp_iki_memories
+iki_collectibles_memory_of_an_unfinished_song,Iki,collectibles,Memory of an Unfinished Song,,,pp_iki_memories
+tsushima_collectibles_fox_1,Tsushima,collectibles,Fox Den #1,,,pp_fox
+tsushima_collectibles_fox_2,Tsushima,collectibles,Fox Den #2,,,pp_fox
+tsushima_collectibles_fox_3,Tsushima,collectibles,Fox Den #3,,,pp_fox
+tsushima_collectibles_fox_4,Tsushima,collectibles,Fox Den #4,,,pp_fox
+tsushima_collectibles_fox_5,Tsushima,collectibles,Fox Den #5,,,pp_fox
+tsushima_collectibles_fox_6,Tsushima,collectibles,Fox Den #6,,,pp_fox
+tsushima_collectibles_fox_7,Tsushima,collectibles,Fox Den #7,,,pp_fox
+tsushima_collectibles_fox_8,Tsushima,collectibles,Fox Den #8,,,pp_fox
+tsushima_collectibles_fox_9,Tsushima,collectibles,Fox Den #9,,,pp_fox
+tsushima_collectibles_fox_10,Tsushima,collectibles,Fox Den #10,,,pp_fox
+tsushima_collectibles_fox_11,Tsushima,collectibles,Fox Den #11,,,pp_fox
+tsushima_collectibles_fox_12,Tsushima,collectibles,Fox Den #12,,,pp_fox
+tsushima_collectibles_fox_13,Tsushima,collectibles,Fox Den #13,,,pp_fox
+tsushima_collectibles_fox_14,Tsushima,collectibles,Fox Den #14,,,pp_fox
+tsushima_collectibles_fox_15,Tsushima,collectibles,Fox Den #15,,,pp_fox
+tsushima_collectibles_fox_16,Tsushima,collectibles,Fox Den #16,,,pp_fox
+tsushima_collectibles_fox_17,Tsushima,collectibles,Fox Den #17,,,pp_fox
+tsushima_collectibles_fox_18,Tsushima,collectibles,Fox Den #18,,,pp_fox
+tsushima_collectibles_fox_19,Tsushima,collectibles,Fox Den #19,,,pp_fox
+tsushima_collectibles_fox_20,Tsushima,collectibles,Fox Den #20,,,pp_fox
+tsushima_collectibles_fox_21,Tsushima,collectibles,Fox Den #21,,,pp_fox
+tsushima_collectibles_fox_22,Tsushima,collectibles,Fox Den #22,,,pp_fox
+tsushima_collectibles_fox_23,Tsushima,collectibles,Fox Den #23,,,pp_fox
+tsushima_collectibles_fox_24,Tsushima,collectibles,Fox Den #24,,,pp_fox
+tsushima_collectibles_fox_25,Tsushima,collectibles,Fox Den #25,,,pp_fox
+tsushima_collectibles_fox_26,Tsushima,collectibles,Fox Den #26,,,pp_fox
+tsushima_collectibles_fox_27,Tsushima,collectibles,Fox Den #27,,,pp_fox
+tsushima_collectibles_fox_28,Tsushima,collectibles,Fox Den #28,,,pp_fox
+tsushima_collectibles_fox_29,Tsushima,collectibles,Fox Den #29,,,pp_fox
+tsushima_collectibles_fox_30,Tsushima,collectibles,Fox Den #30,,,pp_fox
+tsushima_collectibles_fox_31,Tsushima,collectibles,Fox Den #31,,,pp_fox
+tsushima_collectibles_fox_32,Tsushima,collectibles,Fox Den #32,,,pp_fox
+tsushima_collectibles_fox_33,Tsushima,collectibles,Fox Den #33,,,pp_fox
+tsushima_collectibles_fox_34,Tsushima,collectibles,Fox Den #34,,,pp_fox
+tsushima_collectibles_fox_35,Tsushima,collectibles,Fox Den #35,,,pp_fox
+tsushima_collectibles_fox_36,Tsushima,collectibles,Fox Den #36,,,pp_fox
+tsushima_collectibles_fox_37,Tsushima,collectibles,Fox Den #37,,,pp_fox
+tsushima_collectibles_fox_38,Tsushima,collectibles,Fox Den #38,,,pp_fox
+tsushima_collectibles_fox_39,Tsushima,collectibles,Fox Den #39,,,pp_fox
+tsushima_collectibles_fox_40,Tsushima,collectibles,Fox Den #40,,,pp_fox
+tsushima_collectibles_fox_41,Tsushima,collectibles,Fox Den #41,,,pp_fox
+tsushima_collectibles_fox_42,Tsushima,collectibles,Fox Den #42,,,pp_fox
+tsushima_collectibles_fox_43,Tsushima,collectibles,Fox Den #43,,,pp_fox
+tsushima_collectibles_fox_44,Tsushima,collectibles,Fox Den #44,,,pp_fox
+tsushima_collectibles_fox_45,Tsushima,collectibles,Fox Den #45,,,pp_fox
+tsushima_collectibles_fox_46,Tsushima,collectibles,Fox Den #46,,,pp_fox
+tsushima_collectibles_fox_47,Tsushima,collectibles,Fox Den #47,,,pp_fox
+tsushima_collectibles_fox_48,Tsushima,collectibles,Fox Den #48,,,pp_fox
+tsushima_collectibles_fox_49,Tsushima,collectibles,Fox Den #49,,,pp_fox
+tsushima_collectibles_record_1,Tsushima,collectibles,Record #1,,,pp_record
+tsushima_collectibles_record_2,Tsushima,collectibles,Record #2,,,pp_record
+tsushima_collectibles_record_3,Tsushima,collectibles,Record #3,,,pp_record
+tsushima_collectibles_record_4,Tsushima,collectibles,Record #4,,,pp_record
+tsushima_collectibles_record_5,Tsushima,collectibles,Record #5,,,pp_record
+tsushima_collectibles_record_6,Tsushima,collectibles,Record #6,,,pp_record
+tsushima_collectibles_record_7,Tsushima,collectibles,Record #7,,,pp_record
+tsushima_collectibles_record_8,Tsushima,collectibles,Record #8,,,pp_record
+tsushima_collectibles_record_9,Tsushima,collectibles,Record #9,,,pp_record
+tsushima_collectibles_record_10,Tsushima,collectibles,Record #10,,,pp_record
+tsushima_collectibles_record_11,Tsushima,collectibles,Record #11,,,pp_record
+tsushima_collectibles_record_12,Tsushima,collectibles,Record #12,,,pp_record
+tsushima_collectibles_record_13,Tsushima,collectibles,Record #13,,,pp_record
+tsushima_collectibles_record_14,Tsushima,collectibles,Record #14,,,pp_record
+tsushima_collectibles_record_15,Tsushima,collectibles,Record #15,,,pp_record
+tsushima_collectibles_record_16,Tsushima,collectibles,Record #16,,,pp_record
+tsushima_collectibles_record_17,Tsushima,collectibles,Record #17,,,pp_record
+tsushima_collectibles_record_18,Tsushima,collectibles,Record #18,,,pp_record
+tsushima_collectibles_record_19,Tsushima,collectibles,Record #19,,,pp_record
+tsushima_collectibles_record_20,Tsushima,collectibles,Record #20,,,pp_record
+tsushima_collectibles_record_21,Tsushima,collectibles,Record #21,,,pp_record
+tsushima_collectibles_record_22,Tsushima,collectibles,Record #22,,,pp_record
+tsushima_collectibles_record_23,Tsushima,collectibles,Record #23,,,pp_record
+tsushima_collectibles_record_24,Tsushima,collectibles,Record #24,,,pp_record
+tsushima_collectibles_record_25,Tsushima,collectibles,Record #25,,,pp_record
+tsushima_collectibles_record_26,Tsushima,collectibles,Record #26,,,pp_record
+tsushima_collectibles_record_27,Tsushima,collectibles,Record #27,,,pp_record
+tsushima_collectibles_record_28,Tsushima,collectibles,Record #28,,,pp_record
+tsushima_collectibles_record_29,Tsushima,collectibles,Record #29,,,pp_record
+tsushima_collectibles_record_30,Tsushima,collectibles,Record #30,,,pp_record
+tsushima_collectibles_record_31,Tsushima,collectibles,Record #31,,,pp_record
+tsushima_collectibles_record_32,Tsushima,collectibles,Record #32,,,pp_record
+tsushima_collectibles_record_33,Tsushima,collectibles,Record #33,,,pp_record
+tsushima_collectibles_record_34,Tsushima,collectibles,Record #34,,,pp_record
+tsushima_collectibles_record_35,Tsushima,collectibles,Record #35,,,pp_record
+tsushima_collectibles_record_36,Tsushima,collectibles,Record #36,,,pp_record
+tsushima_collectibles_record_37,Tsushima,collectibles,Record #37,,,pp_record
+tsushima_collectibles_record_38,Tsushima,collectibles,Record #38,,,pp_record
+tsushima_collectibles_record_39,Tsushima,collectibles,Record #39,,,pp_record
+tsushima_collectibles_record_40,Tsushima,collectibles,Record #40,,,pp_record
+tsushima_collectibles_artifact_1,Tsushima,collectibles,Mongol Artifact #1,,,pp_artifact
+tsushima_collectibles_artifact_2,Tsushima,collectibles,Mongol Artifact #2,,,pp_artifact
+tsushima_collectibles_artifact_3,Tsushima,collectibles,Mongol Artifact #3,,,pp_artifact
+tsushima_collectibles_artifact_4,Tsushima,collectibles,Mongol Artifact #4,,,pp_artifact
+tsushima_collectibles_artifact_5,Tsushima,collectibles,Mongol Artifact #5,,,pp_artifact
+tsushima_collectibles_artifact_6,Tsushima,collectibles,Mongol Artifact #6,,,pp_artifact
+tsushima_collectibles_artifact_7,Tsushima,collectibles,Mongol Artifact #7,,,pp_artifact
+tsushima_collectibles_artifact_8,Tsushima,collectibles,Mongol Artifact #8,,,pp_artifact
+tsushima_collectibles_artifact_9,Tsushima,collectibles,Mongol Artifact #9,,,pp_artifact
+tsushima_collectibles_artifact_10,Tsushima,collectibles,Mongol Artifact #10,,,pp_artifact
+tsushima_collectibles_artifact_11,Tsushima,collectibles,Mongol Artifact #11,,,pp_artifact
+tsushima_collectibles_artifact_12,Tsushima,collectibles,Mongol Artifact #12,,,pp_artifact
+tsushima_collectibles_artifact_13,Tsushima,collectibles,Mongol Artifact #13,,,pp_artifact
+tsushima_collectibles_artifact_14,Tsushima,collectibles,Mongol Artifact #14,,,pp_artifact
+tsushima_collectibles_artifact_15,Tsushima,collectibles,Mongol Artifact #15,,,pp_artifact
+tsushima_collectibles_artifact_16,Tsushima,collectibles,Mongol Artifact #16,,,pp_artifact
+tsushima_collectibles_artifact_17,Tsushima,collectibles,Mongol Artifact #17,,,pp_artifact
+tsushima_collectibles_artifact_18,Tsushima,collectibles,Mongol Artifact #18,,,pp_artifact
+tsushima_collectibles_artifact_19,Tsushima,collectibles,Mongol Artifact #19,,,pp_artifact
+tsushima_collectibles_artifact_20,Tsushima,collectibles,Mongol Artifact #20,,,pp_artifact
+tsushima_collectibles_artifact_21,Tsushima,collectibles,Mongol Artifact #21,,,pp_artifact
+tsushima_collectibles_artifact_22,Tsushima,collectibles,Mongol Artifact #22,,,pp_artifact
+tsushima_collectibles_artifact_23,Tsushima,collectibles,Mongol Artifact #23,,,pp_artifact
+tsushima_collectibles_artifact_24,Tsushima,collectibles,Mongol Artifact #24,,,pp_artifact
+tsushima_collectibles_artifact_25,Tsushima,collectibles,Mongol Artifact #25,,,pp_artifact
+tsushima_collectibles_artifact_26,Tsushima,collectibles,Mongol Artifact #26,,,pp_artifact
+tsushima_collectibles_artifact_27,Tsushima,collectibles,Mongol Artifact #27,,,pp_artifact
+tsushima_collectibles_artifact_28,Tsushima,collectibles,Mongol Artifact #28,,,pp_artifact
+tsushima_collectibles_artifact_29,Tsushima,collectibles,Mongol Artifact #29,,,pp_artifact
+tsushima_collectibles_artifact_30,Tsushima,collectibles,Mongol Artifact #30,,,pp_artifact
+tsushima_collectibles_artifact_31,Tsushima,collectibles,Mongol Artifact #31,,,pp_artifact
+tsushima_collectibles_artifact_32,Tsushima,collectibles,Mongol Artifact #32,,,pp_artifact
+tsushima_collectibles_artifact_33,Tsushima,collectibles,Mongol Artifact #33,,,pp_artifact
+tsushima_collectibles_artifact_34,Tsushima,collectibles,Mongol Artifact #34,,,pp_artifact
+tsushima_collectibles_artifact_35,Tsushima,collectibles,Mongol Artifact #35,,,pp_artifact
+tsushima_collectibles_artifact_36,Tsushima,collectibles,Mongol Artifact #36,,,pp_artifact
+tsushima_collectibles_artifact_37,Tsushima,collectibles,Mongol Artifact #37,,,pp_artifact
+tsushima_collectibles_artifact_38,Tsushima,collectibles,Mongol Artifact #38,,,pp_artifact
+tsushima_collectibles_artifact_39,Tsushima,collectibles,Mongol Artifact #39,,,pp_artifact
+tsushima_collectibles_artifact_40,Tsushima,collectibles,Mongol Artifact #40,,,pp_artifact
+tsushima_collectibles_artifact_41,Tsushima,collectibles,Mongol Artifact #41,,,pp_artifact
+tsushima_collectibles_artifact_42,Tsushima,collectibles,Mongol Artifact #42,,,pp_artifact
+tsushima_collectibles_artifact_43,Tsushima,collectibles,Mongol Artifact #43,,,pp_artifact
+tsushima_collectibles_artifact_44,Tsushima,collectibles,Mongol Artifact #44,,,pp_artifact
+tsushima_collectibles_artifact_45,Tsushima,collectibles,Mongol Artifact #45,,,pp_artifact
+tsushima_collectibles_artifact_46,Tsushima,collectibles,Mongol Artifact #46,,,pp_artifact
+tsushima_collectibles_artifact_47,Tsushima,collectibles,Mongol Artifact #47,,,pp_artifact
+tsushima_collectibles_artifact_48,Tsushima,collectibles,Mongol Artifact #48,,,pp_artifact
+tsushima_collectibles_artifact_49,Tsushima,collectibles,Mongol Artifact #49,,,pp_artifact
+tsushima_collectibles_artifact_50,Tsushima,collectibles,Mongol Artifact #50,,,pp_artifact
+tsushima_collectibles_cricket_1,Tsushima,collectibles,Singing Cricket #1,,,pp_cricket
+tsushima_collectibles_cricket_2,Tsushima,collectibles,Singing Cricket #2,,,pp_cricket
+tsushima_collectibles_cricket_3,Tsushima,collectibles,Singing Cricket #3,,,pp_cricket
+tsushima_collectibles_cricket_4,Tsushima,collectibles,Singing Cricket #4,,,pp_cricket
+tsushima_collectibles_cricket_5,Tsushima,collectibles,Singing Cricket #5,,,pp_cricket
+tsushima_collectibles_cricket_6,Tsushima,collectibles,Singing Cricket #6,,,pp_cricket
+tsushima_collectibles_cricket_7,Tsushima,collectibles,Singing Cricket #7,,,pp_cricket
+tsushima_collectibles_cricket_8,Tsushima,collectibles,Singing Cricket #8,,,pp_cricket
+tsushima_collectibles_cricket_9,Tsushima,collectibles,Singing Cricket #9,,,pp_cricket
+tsushima_collectibles_cricket_10,Tsushima,collectibles,Singing Cricket #10,,,pp_cricket
+tsushima_collectibles_cricket_11,Tsushima,collectibles,Singing Cricket #11,,,pp_cricket
+tsushima_collectibles_cricket_12,Tsushima,collectibles,Singing Cricket #12,,,pp_cricket
+tsushima_collectibles_cricket_13,Tsushima,collectibles,Singing Cricket #13,,,pp_cricket
+tsushima_collectibles_cricket_14,Tsushima,collectibles,Singing Cricket #14,,,pp_cricket
+tsushima_collectibles_cricket_15,Tsushima,collectibles,Singing Cricket #15,,,pp_cricket
+tsushima_collectibles_cricket_16,Tsushima,collectibles,Singing Cricket #16,,,pp_cricket
+tsushima_collectibles_cricket_17,Tsushima,collectibles,Singing Cricket #17,,,pp_cricket
+tsushima_collectibles_cricket_18,Tsushima,collectibles,Singing Cricket #18,,,pp_cricket
+tsushima_collectibles_cricket_19,Tsushima,collectibles,Singing Cricket #19,,,pp_cricket
+tsushima_collectibles_cricket_20,Tsushima,collectibles,Singing Cricket #20,,,pp_cricket
+tsushima_collectibles_banner_1,Tsushima,collectibles,Sashimono Banner #1,,,pp_banner
+tsushima_collectibles_banner_2,Tsushima,collectibles,Sashimono Banner #2,,,pp_banner
+tsushima_collectibles_banner_3,Tsushima,collectibles,Sashimono Banner #3,,,pp_banner
+tsushima_collectibles_banner_4,Tsushima,collectibles,Sashimono Banner #4,,,pp_banner
+tsushima_collectibles_banner_5,Tsushima,collectibles,Sashimono Banner #5,,,pp_banner
+tsushima_collectibles_banner_6,Tsushima,collectibles,Sashimono Banner #6,,,pp_banner
+tsushima_collectibles_banner_7,Tsushima,collectibles,Sashimono Banner #7,,,pp_banner
+tsushima_collectibles_banner_8,Tsushima,collectibles,Sashimono Banner #8,,,pp_banner
+tsushima_collectibles_banner_9,Tsushima,collectibles,Sashimono Banner #9,,,pp_banner
+tsushima_collectibles_banner_10,Tsushima,collectibles,Sashimono Banner #10,,,pp_banner
+tsushima_collectibles_banner_11,Tsushima,collectibles,Sashimono Banner #11,,,pp_banner
+tsushima_collectibles_banner_12,Tsushima,collectibles,Sashimono Banner #12,,,pp_banner
+tsushima_collectibles_banner_13,Tsushima,collectibles,Sashimono Banner #13,,,pp_banner
+tsushima_collectibles_banner_14,Tsushima,collectibles,Sashimono Banner #14,,,pp_banner
+tsushima_collectibles_banner_15,Tsushima,collectibles,Sashimono Banner #15,,,pp_banner
+tsushima_collectibles_banner_16,Tsushima,collectibles,Sashimono Banner #16,,,pp_banner
+tsushima_collectibles_banner_17,Tsushima,collectibles,Sashimono Banner #17,,,pp_banner
+tsushima_collectibles_banner_18,Tsushima,collectibles,Sashimono Banner #18,,,pp_banner
+tsushima_collectibles_banner_19,Tsushima,collectibles,Sashimono Banner #19,,,pp_banner
+tsushima_collectibles_banner_20,Tsushima,collectibles,Sashimono Banner #20,,,pp_banner
+tsushima_collectibles_banner_21,Tsushima,collectibles,Sashimono Banner #21,,,pp_banner
+tsushima_collectibles_banner_22,Tsushima,collectibles,Sashimono Banner #22,,,pp_banner
+tsushima_collectibles_banner_23,Tsushima,collectibles,Sashimono Banner #23,,,pp_banner
+tsushima_collectibles_banner_24,Tsushima,collectibles,Sashimono Banner #24,,,pp_banner
+tsushima_collectibles_banner_25,Tsushima,collectibles,Sashimono Banner #25,,,pp_banner
+tsushima_collectibles_banner_26,Tsushima,collectibles,Sashimono Banner #26,,,pp_banner
+tsushima_collectibles_banner_27,Tsushima,collectibles,Sashimono Banner #27,,,pp_banner
+tsushima_collectibles_banner_28,Tsushima,collectibles,Sashimono Banner #28,,,pp_banner
+tsushima_collectibles_banner_29,Tsushima,collectibles,Sashimono Banner #29,,,pp_banner
+tsushima_collectibles_banner_30,Tsushima,collectibles,Sashimono Banner #30,,,pp_banner
+tsushima_collectibles_banner_31,Tsushima,collectibles,Sashimono Banner #31,,,pp_banner
+tsushima_collectibles_banner_32,Tsushima,collectibles,Sashimono Banner #32,,,pp_banner
+tsushima_collectibles_banner_33,Tsushima,collectibles,Sashimono Banner #33,,,pp_banner
+tsushima_collectibles_banner_34,Tsushima,collectibles,Sashimono Banner #34,,,pp_banner
+tsushima_collectibles_banner_35,Tsushima,collectibles,Sashimono Banner #35,,,pp_banner
+tsushima_collectibles_banner_36,Tsushima,collectibles,Sashimono Banner #36,,,pp_banner
+tsushima_collectibles_banner_37,Tsushima,collectibles,Sashimono Banner #37,,,pp_banner
+tsushima_collectibles_banner_38,Tsushima,collectibles,Sashimono Banner #38,,,pp_banner
+tsushima_collectibles_banner_39,Tsushima,collectibles,Sashimono Banner #39,,,pp_banner
+tsushima_collectibles_banner_40,Tsushima,collectibles,Sashimono Banner #40,,,pp_banner
+tsushima_collectibles_banner_41,Tsushima,collectibles,Sashimono Banner #41,,,pp_banner
+tsushima_collectibles_banner_42,Tsushima,collectibles,Sashimono Banner #42,,,pp_banner
+tsushima_collectibles_banner_43,Tsushima,collectibles,Sashimono Banner #43,,,pp_banner
+tsushima_collectibles_banner_44,Tsushima,collectibles,Sashimono Banner #44,,,pp_banner
+tsushima_collectibles_banner_45,Tsushima,collectibles,Sashimono Banner #45,,,pp_banner
+tsushima_collectibles_banner_46,Tsushima,collectibles,Sashimono Banner #46,,,pp_banner
+tsushima_collectibles_banner_47,Tsushima,collectibles,Sashimono Banner #47,,,pp_banner
+tsushima_collectibles_banner_48,Tsushima,collectibles,Sashimono Banner #48,,,pp_banner
+tsushima_collectibles_banner_49,Tsushima,collectibles,Sashimono Banner #49,,,pp_banner
+tsushima_collectibles_banner_50,Tsushima,collectibles,Sashimono Banner #50,,,pp_banner
+tsushima_collectibles_banner_51,Tsushima,collectibles,Sashimono Banner #51,,,pp_banner
+tsushima_collectibles_banner_52,Tsushima,collectibles,Sashimono Banner #52,,,pp_banner
+tsushima_collectibles_banner_53,Tsushima,collectibles,Sashimono Banner #53,,,pp_banner
+tsushima_collectibles_banner_54,Tsushima,collectibles,Sashimono Banner #54,,,pp_banner
+tsushima_collectibles_banner_55,Tsushima,collectibles,Sashimono Banner #55,,,pp_banner
+tsushima_collectibles_banner_56,Tsushima,collectibles,Sashimono Banner #56,,,pp_banner
+tsushima_collectibles_banner_57,Tsushima,collectibles,Sashimono Banner #57,,,pp_banner
+tsushima_collectibles_banner_58,Tsushima,collectibles,Sashimono Banner #58,,,pp_banner
+tsushima_collectibles_banner_59,Tsushima,collectibles,Sashimono Banner #59,,,pp_banner
+tsushima_collectibles_banner_60,Tsushima,collectibles,Sashimono Banner #60,,,pp_banner
+tsushima_collectibles_banner_61,Tsushima,collectibles,Sashimono Banner #61,,,pp_banner
+tsushima_collectibles_banner_62,Tsushima,collectibles,Sashimono Banner #62,,,pp_banner
+tsushima_collectibles_banner_63,Tsushima,collectibles,Sashimono Banner #63,,,pp_banner
+tsushima_collectibles_banner_64,Tsushima,collectibles,Sashimono Banner #64,,,pp_banner
+tsushima_collectibles_banner_65,Tsushima,collectibles,Sashimono Banner #65,,,pp_banner
+tsushima_collectibles_banner_66,Tsushima,collectibles,Sashimono Banner #66,,,pp_banner
+tsushima_collectibles_banner_67,Tsushima,collectibles,Sashimono Banner #67,,,pp_banner
+tsushima_collectibles_banner_68,Tsushima,collectibles,Sashimono Banner #68,,,pp_banner
+tsushima_collectibles_banner_69,Tsushima,collectibles,Sashimono Banner #69,,,pp_banner
+tsushima_collectibles_banner_70,Tsushima,collectibles,Sashimono Banner #70,,,pp_banner
+tsushima_collectibles_banner_71,Tsushima,collectibles,Sashimono Banner #71,,,pp_banner
+tsushima_collectibles_banner_72,Tsushima,collectibles,Sashimono Banner #72,,,pp_banner
+tsushima_collectibles_banner_73,Tsushima,collectibles,Sashimono Banner #73,,,pp_banner
+tsushima_collectibles_banner_74,Tsushima,collectibles,Sashimono Banner #74,,,pp_banner
+tsushima_collectibles_banner_75,Tsushima,collectibles,Sashimono Banner #75,,,pp_banner
+tsushima_collectibles_banner_76,Tsushima,collectibles,Sashimono Banner #76,,,pp_banner
+tsushima_collectibles_banner_77,Tsushima,collectibles,Sashimono Banner #77,,,pp_banner
+tsushima_collectibles_banner_78,Tsushima,collectibles,Sashimono Banner #78,,,pp_banner
+tsushima_collectibles_banner_79,Tsushima,collectibles,Sashimono Banner #79,,,pp_banner
+tsushima_collectibles_banner_80,Tsushima,collectibles,Sashimono Banner #80,,,pp_banner
