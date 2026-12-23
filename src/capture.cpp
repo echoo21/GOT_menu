@@ -5,6 +5,7 @@
 #include <roapi.h>
 #include <winstring.h>
 #include <eventtoken.h>
+#include <wrl/client.h>
 
 #include <atomic>
 #include <cstdint>
@@ -154,45 +155,18 @@ constexpr int kMaxDrainPerPoll = 4;
 // Small helpers
 // ---------------------------------------------------------------------------
 
+using Microsoft::WRL::ComPtr;
+
 template <typename T>
-class ComPtr {
-public:
-    ComPtr() = default;
-    ~ComPtr() { reset(); }
-    ComPtr(const ComPtr&) = delete;
-    ComPtr& operator=(const ComPtr&) = delete;
-    ComPtr(ComPtr&& other) noexcept : p_(other.p_) { other.p_ = nullptr; }
-    ComPtr& operator=(ComPtr&& other) noexcept {
-        if (this != &other) {
-            reset();
-            p_ = other.p_;
-            other.p_ = nullptr;
-        }
-        return *this;
-    }
+T** put(ComPtr<T>& p) noexcept {
+    p.Reset();
+    return p.ReleaseAndGetAddressOf();
+}
 
-    T* get() const noexcept { return p_; }
-    T* operator->() const noexcept { return p_; }
-    explicit operator bool() const noexcept { return p_ != nullptr; }
-
-    // Returns the address of the raw pointer for use as a COM out-parameter.
-    // Any previously held reference is released first.
-    T** put() noexcept {
-        reset();
-        return &p_;
-    }
-    void** put_void() noexcept { return reinterpret_cast<void**>(put()); }
-
-    void reset() noexcept {
-        if (p_) {
-            p_->Release();
-            p_ = nullptr;
-        }
-    }
-
-private:
-    T* p_ = nullptr;
-};
+template <typename T>
+void** put_void(ComPtr<T>& p) noexcept {
+    return reinterpret_cast<void**>(put(p));
+}
 
 std::string hr_text(HRESULT hr) {
     char hex[24];
@@ -243,7 +217,7 @@ template <typename T>
 HRESULT activation_factory(const wchar_t* class_name, REFIID iid, ComPtr<T>& out) {
     HString name(class_name);
     if (FAILED(name.hr())) return name.hr();
-    return RoGetActivationFactory(name.get(), iid, out.put_void());
+    return RoGetActivationFactory(name.get(), iid, put_void(out));
 }
 
 // Raw COM delegate for IGraphicsCaptureItem::Closed. It is agile (only touches
@@ -288,14 +262,14 @@ HRESULT create_d3d11_device(ComPtr<ID3D11Device>& device, ComPtr<ID3D11DeviceCon
     const UINT flags = D3D11_CREATE_DEVICE_BGRA_SUPPORT;
 
     auto create = [&](D3D_DRIVER_TYPE driver) -> HRESULT {
-        device.reset();
-        context.reset();
+        device.Reset();
+        context.Reset();
         HRESULT hr = D3D11CreateDevice(nullptr, driver, nullptr, flags, levels, level_count,
-                                       D3D11_SDK_VERSION, device.put(), nullptr, context.put());
+                                       D3D11_SDK_VERSION, put(device), nullptr, put(context));
         if (hr == E_INVALIDARG) {
             // The runtime does not know D3D_FEATURE_LEVEL_11_1; retry without it.
             hr = D3D11CreateDevice(nullptr, driver, nullptr, flags, levels + 1, level_count - 1,
-                                   D3D11_SDK_VERSION, device.put(), nullptr, context.put());
+                                   D3D11_SDK_VERSION, put(device), nullptr, put(context));
         }
         return hr;
     };
@@ -341,8 +315,6 @@ struct Capture::Impl {
     INT64 last_timestamp = 0;
 
     ComPtr<ID3D11Texture2D> staging;
-    int staging_width = 0;
-    int staging_height = 0;
 
     ~Impl() { teardown(); }
 
@@ -371,16 +343,14 @@ void Capture::Impl::teardown() {
         closed_handler = nullptr;
     }
 
-    staging.reset();
-    staging_width = 0;
-    staging_height = 0;
-    pool.reset();
-    session.reset();
-    item.reset();
-    winrt_device.reset();
-    dxgi_device.reset();
-    context.reset();
-    device.reset();
+    staging.Reset();
+    pool.Reset();
+    session.Reset();
+    item.Reset();
+    winrt_device.Reset();
+    dxgi_device.Reset();
+    context.Reset();
+    device.Reset();
 
     pool_size = {0, 0};
     have_timestamp = false;
@@ -459,19 +429,19 @@ bool Capture::Impl::start(HWND game) {
         fail_hr("D3D11CreateDevice failed", hr);
         return false;
     }
-    hr = device->QueryInterface(kIID_IDXGIDevice, dxgi_device.put_void());
+    hr = device->QueryInterface(kIID_IDXGIDevice, put_void(dxgi_device));
     if (FAILED(hr) || !dxgi_device) {
         fail_hr("ID3D11Device does not expose IDXGIDevice", hr);
         return false;
     }
     {
         ComPtr<IInspectable> inspectable_device;
-        hr = CreateDirect3D11DeviceFromDXGIDevice(dxgi_device.get(), inspectable_device.put());
+        hr = CreateDirect3D11DeviceFromDXGIDevice(dxgi_device.Get(), put(inspectable_device));
         if (FAILED(hr) || !inspectable_device) {
             fail_hr("CreateDirect3D11DeviceFromDXGIDevice failed", hr);
             return false;
         }
-        hr = inspectable_device->QueryInterface(kIID_IDirect3DDevice, winrt_device.put_void());
+        hr = inspectable_device->QueryInterface(kIID_IDirect3DDevice, put_void(winrt_device));
         if (FAILED(hr) || !winrt_device) {
             fail_hr("Failed to obtain IDirect3DDevice", hr);
             return false;
@@ -487,7 +457,7 @@ bool Capture::Impl::start(HWND game) {
             fail_hr("Failed to activate GraphicsCaptureItem interop", hr);
             return false;
         }
-        hr = interop->CreateForWindow(game, kIID_IGraphicsCaptureItem, item.put_void());
+        hr = interop->CreateForWindow(game, kIID_IGraphicsCaptureItem, put_void(item));
         if (FAILED(hr) || !item) {
             fail_hr("IGraphicsCaptureItemInterop::CreateForWindow failed", hr);
             return false;
@@ -526,15 +496,15 @@ bool Capture::Impl::start(HWND game) {
         hr = activation_factory(L"Windows.Graphics.Capture.Direct3D11CaptureFramePool",
                                 kIID_IDirect3D11CaptureFramePoolStatics2, statics2);
         if (SUCCEEDED(hr) && statics2) {
-            hr = statics2->CreateFreeThreaded(winrt_device.get(), kPixelFormatBgra8, kBufferCount,
-                                              size, pool.put());
+            hr = statics2->CreateFreeThreaded(winrt_device.Get(), kPixelFormatBgra8, kBufferCount,
+                                              size, put(pool));
         } else {
             ComPtr<abi::IDirect3D11CaptureFramePoolStatics> statics;
             hr = activation_factory(L"Windows.Graphics.Capture.Direct3D11CaptureFramePool",
                                     kIID_IDirect3D11CaptureFramePoolStatics, statics);
             if (SUCCEEDED(hr) && statics) {
-                hr = statics->Create(winrt_device.get(), kPixelFormatBgra8, kBufferCount, size,
-                                     pool.put());
+                hr = statics->Create(winrt_device.Get(), kPixelFormatBgra8, kBufferCount, size,
+                                     put(pool));
             }
         }
         if (FAILED(hr) || !pool) {
@@ -544,7 +514,7 @@ bool Capture::Impl::start(HWND game) {
     }
     pool_size = size;
 
-    hr = pool->CreateCaptureSession(item.get(), session.put());
+    hr = pool->CreateCaptureSession(item.Get(), put(session));
     if (FAILED(hr) || !session) {
         fail_hr("Direct3D11CaptureFramePool::CreateCaptureSession failed", hr);
         return false;
@@ -554,14 +524,14 @@ bool Capture::Impl::start(HWND game) {
     {
         ComPtr<abi::IGraphicsCaptureSession2> session2;
         if (SUCCEEDED(session->QueryInterface(kIID_IGraphicsCaptureSession2,
-                                              session2.put_void()))) {
+                                              put_void(session2)))) {
             (void)session2->put_IsCursorCaptureEnabled(0);
         }
     }
     {
         ComPtr<abi::IGraphicsCaptureSession3> session3;
         if (SUCCEEDED(session->QueryInterface(kIID_IGraphicsCaptureSession3,
-                                              session3.put_void()))) {
+                                              put_void(session3)))) {
             (void)session3->put_IsBorderRequired(0);
         }
     }
@@ -603,7 +573,7 @@ bool Capture::Impl::poll(std::vector<unsigned char>& bgra, int& width, int& heig
     ComPtr<abi::IDirect3D11CaptureFrame> frame;
     for (int i = 0; i < kMaxDrainPerPoll; ++i) {
         ComPtr<abi::IDirect3D11CaptureFrame> next;
-        HRESULT hr = pool->TryGetNextFrame(next.put());
+        HRESULT hr = pool->TryGetNextFrame(put(next));
         if (FAILED(hr)) {
             fail_hr("Direct3D11CaptureFramePool::TryGetNextFrame failed", hr);
             return false;
@@ -624,16 +594,14 @@ bool Capture::Impl::poll(std::vector<unsigned char>& bgra, int& width, int& heig
     if (size.Width != pool_size.Width || size.Height != pool_size.Height) {
         // Window was resized. Drop this frame and rebuild the pool at the new
         // size; the next poll picks up a frame produced at that size.
-        frame.reset();
-        hr = pool->Recreate(winrt_device.get(), kPixelFormatBgra8, kBufferCount, size);
+        frame.Reset();
+        hr = pool->Recreate(winrt_device.Get(), kPixelFormatBgra8, kBufferCount, size);
         if (FAILED(hr)) {
             fail_hr("Failed to resize Direct3D11CaptureFramePool", hr);
             return false;
         }
         pool_size = size;
-        staging.reset();
-        staging_width = 0;
-        staging_height = 0;
+        staging.Reset();
         have_timestamp = false;
         last_timestamp = 0;
         return false;
@@ -650,21 +618,21 @@ bool Capture::Impl::poll(std::vector<unsigned char>& bgra, int& width, int& heig
     }
 
     ComPtr<abi::IDirect3DSurface> surface;
-    hr = frame->get_Surface(surface.put());
+    hr = frame->get_Surface(put(surface));
     if (FAILED(hr) || !surface) {
         fail_hr("Direct3D11CaptureFrame::get_Surface failed", hr);
         return false;
     }
 
     ComPtr<abi::IDirect3DDxgiInterfaceAccess> dxgi_access;
-    hr = surface->QueryInterface(kIID_IDirect3DDxgiInterfaceAccess, dxgi_access.put_void());
+    hr = surface->QueryInterface(kIID_IDirect3DDxgiInterfaceAccess, put_void(dxgi_access));
     if (FAILED(hr) || !dxgi_access) {
         fail_hr("Frame surface does not expose IDirect3DDxgiInterfaceAccess", hr);
         return false;
     }
 
     ComPtr<ID3D11Texture2D> texture;
-    hr = dxgi_access->GetInterface(kIID_ID3D11Texture2D, texture.put_void());
+    hr = dxgi_access->GetInterface(kIID_ID3D11Texture2D, put_void(texture));
     if (FAILED(hr) || !texture) {
         fail_hr("Failed to obtain ID3D11Texture2D from frame surface", hr);
         return false;
@@ -684,7 +652,7 @@ bool Capture::Impl::poll(std::vector<unsigned char>& bgra, int& width, int& heig
         return false;
     }
 
-    if (!staging || staging_width != size.Width || staging_height != size.Height) {
+    if (!staging) {
         D3D11_TEXTURE2D_DESC staging_desc{};
         staging_desc.Width = w;
         staging_desc.Height = h;
@@ -698,24 +666,19 @@ bool Capture::Impl::poll(std::vector<unsigned char>& bgra, int& width, int& heig
         staging_desc.CPUAccessFlags = D3D11_CPU_ACCESS_READ;
         staging_desc.MiscFlags = 0;
 
-        staging.reset();
-        staging_width = 0;
-        staging_height = 0;
-        hr = device->CreateTexture2D(&staging_desc, nullptr, staging.put());
+        hr = device->CreateTexture2D(&staging_desc, nullptr, put(staging));
         if (FAILED(hr) || !staging) {
             fail_hr("Failed to create BGRA8 staging texture", hr);
             return false;
         }
-        staging_width = size.Width;
-        staging_height = size.Height;
     }
 
     const size_t row_bytes = static_cast<size_t>(w) * 4;
     bgra.resize(row_bytes * static_cast<size_t>(h));
 
-    context->CopyResource(staging.get(), texture.get());
+    context->CopyResource(staging.Get(), texture.Get());
     D3D11_MAPPED_SUBRESOURCE mapped{};
-    hr = context->Map(staging.get(), 0, D3D11_MAP_READ, 0, &mapped);
+    hr = context->Map(staging.Get(), 0, D3D11_MAP_READ, 0, &mapped);
     if (FAILED(hr)) {
         const HRESULT removed = device->GetDeviceRemovedReason();
         if (FAILED(removed)) {
@@ -727,7 +690,7 @@ bool Capture::Impl::poll(std::vector<unsigned char>& bgra, int& width, int& heig
     }
 
     if (!mapped.pData || mapped.RowPitch < row_bytes) {
-        context->Unmap(staging.get(), 0);
+        context->Unmap(staging.Get(), 0);
         fail("Mapped frame has an invalid row pitch");
         return false;
     }
@@ -738,7 +701,7 @@ bool Capture::Impl::poll(std::vector<unsigned char>& bgra, int& width, int& heig
         std::memcpy(dst + static_cast<size_t>(y) * row_bytes,
                     src + static_cast<size_t>(y) * mapped.RowPitch, row_bytes);
     }
-    context->Unmap(staging.get(), 0);
+    context->Unmap(staging.Get(), 0);
 
     width = size.Width;
     height = size.Height;

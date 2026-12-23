@@ -1,4 +1,5 @@
 #include "overlay.h"
+#include "file_io.h"
 #include <windows.h>
 #include <imgui.h>
 #include <fstream>
@@ -11,11 +12,12 @@ using namespace ImGui;
 static bool reference(const std::filesystem::path& path,cv::Mat& image,cv::Rect& cue,bool write) {
     int fields[]={image.cols,image.rows,cue.x,cue.y,cue.width,cue.height};
     if(write){
-        auto tmp=path; tmp+=".tmp";
-        std::ofstream out(tmp,std::ios::binary);
-        out.write((char*)fields,sizeof fields).write((char*)image.data,image.total()*4);
-        out.close();
-        return out && MoveFileExW(tmp.c_str(),path.c_str(),MOVEFILE_WRITE_THROUGH);
+        return file_io::atomicReplace(path,[&](const std::filesystem::path& tmp){
+            std::ofstream out(tmp,std::ios::binary);
+            out.write((char*)fields,sizeof fields).write((char*)image.data,image.total()*4);
+            out.close();
+            return bool(out);
+        });
     }
     std::ifstream in(path,std::ios::binary);
     if(!in.read((char*)fields,sizeof fields)) return false;
@@ -81,15 +83,31 @@ void Overlay::update(const cv::Mat& image){
     previous=next;
     if(!lock) markers.streak.clear();
     else if(!markers.types.empty()){
+        const double radius=30.0/std::max(lock->scale,1e-9);
+        const double cell=radius*(1.0+1e-9);
+        std::map<std::pair<int,int>,std::vector<int>> grid;
+        for(int i=0;i<(int)sites.size();++i){
+            const auto& s=sites[i];
+            if(s.island!=lock->island||s.x<0) continue;
+            grid[{int(std::floor(s.x/cell)),int(std::floor(s.y/cell))}].push_back(i);
+        }
+        auto crowded=[&](int index){
+            const auto& s=sites[index];
+            const int gx=int(std::floor(s.x/cell)), gy=int(std::floor(s.y/cell));
+            for(int y=gy-1;y<=gy+1;++y) for(int x=gx-1;x<=gx+1;++x){
+                auto bucket=grid.find({x,y});
+                if(bucket==grid.end()) continue;
+                for(int other:bucket->second) if(other!=index &&
+                    std::hypot(s.x-sites[other].x,s.y-sites[other].y)*lock->scale<30) return true;
+            }
+            return false;
+        };
         bool dirty=false;
-        for(auto& s:sites){
+        for(int i=0;i<(int)sites.size();++i){
+            auto& s=sites[i];
             if(s.x<0||s.island!=lock->island||s.observed||s.manual>=0) continue;
-            bool crowded=std::any_of(sites.begin(),sites.end(),[&](const Site& other){
-                return &s!=&other && other.island==s.island && other.x>=0 &&
-                    std::hypot(s.x-other.x,s.y-other.y)*lock->scale<30;
-            });
             cv::Point p(cvRound(s.x*lock->scale+lock->dx),cvRound(s.y*lock->scale+lock->dy));
-            if(crowded) markers.streak.erase(s.id);
+            if(crowded(i)) markers.streak.erase(s.id);
             else if(markers.seen(s.id,s.markerType,frame,p)) { s.observed=true; dirty=true; }
         }
         if(dirty) persist();
