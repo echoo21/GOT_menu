@@ -311,6 +311,7 @@ struct Capture::Impl {
     bool has_closed_token = false;
 
     abi::SizeInt32 pool_size{0, 0};
+    bool have_timestamp = false;
     INT64 last_timestamp = 0;
 
     ComPtr<ID3D11Texture2D> staging;
@@ -352,6 +353,7 @@ void Capture::Impl::teardown() {
     device.Reset();
 
     pool_size = {0, 0};
+    have_timestamp = false;
     last_timestamp = 0;
     hwnd = nullptr;
     pid = 0;
@@ -542,6 +544,7 @@ bool Capture::Impl::start(HWND game) {
 
     hwnd = game;
     pid = game_pid;
+    have_timestamp = false;
     last_timestamp = 0;
     running = true;
     return true;
@@ -599,6 +602,7 @@ bool Capture::Impl::poll(std::vector<unsigned char>& bgra, int& width, int& heig
         }
         pool_size = size;
         staging.Reset();
+        have_timestamp = false;
         last_timestamp = 0;
         return false;
     }
@@ -609,7 +613,7 @@ bool Capture::Impl::poll(std::vector<unsigned char>& bgra, int& width, int& heig
         fail_hr("Direct3D11CaptureFrame::get_SystemRelativeTime failed", hr);
         return false;
     }
-    if (timestamp != 0 && timestamp <= last_timestamp) {
+    if (timestamp != 0 && have_timestamp && timestamp <= last_timestamp) {
         return false;  // stale / duplicate frame
     }
 
@@ -702,6 +706,7 @@ bool Capture::Impl::poll(std::vector<unsigned char>& bgra, int& width, int& heig
     width = size.Width;
     height = size.Height;
     last_timestamp = timestamp;
+    if (timestamp != 0) have_timestamp = true;
     return true;
 }
 

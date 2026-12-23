@@ -8,8 +8,16 @@ template <typename Write>
 bool atomicReplace(const std::filesystem::path& path, Write&& write) {
     auto temporary = path;
     temporary += ".tmp";
-    if (!write(temporary)) return false;
-    return MoveFileExW(temporary.c_str(), path.c_str(),
-                       MOVEFILE_REPLACE_EXISTING | MOVEFILE_WRITE_THROUGH) != 0;
+    std::error_code ignored;
+    if (!write(temporary)) {
+        std::filesystem::remove(temporary, ignored);
+        return false;
+    }
+    if (MoveFileExW(temporary.c_str(), path.c_str(),
+                    MOVEFILE_REPLACE_EXISTING | MOVEFILE_WRITE_THROUGH) == 0) {
+        std::filesystem::remove(temporary, ignored);
+        return false;
+    }
+    return true;
 }
 }  // namespace file_io
